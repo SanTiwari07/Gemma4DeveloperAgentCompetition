@@ -1,0 +1,12 @@
+# Kaggle competition data: large, and the rules forbid redistributing it
+gemma-4-developer-agent/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Generated LoRA test artifacts (rebuilt by lora/make_sample_adapter.py)
+lora/sample_out/
+lora/sample_data/fake_adapter_*/
