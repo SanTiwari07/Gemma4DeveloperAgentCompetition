@@ -9,8 +9,10 @@ requires (`agent.yaml` at the zip root). Upload that file as it is.
 |---|---|---|---|
 | `submission_1/` | v1, "First submission" (2026-10-25) | 50 calls · 6 min · 120 s | 0.13 (8/58) |
 | `submission_2/` | v2, "Second Submission" (2026-10-27); `files/` holds the unzipped contents | 50 calls · 6 min · 120 s, thinking 768 | 0.13 (8/58) |
-| `submission_3/` | v3 **safe**: public Budget-Fit config + prompt fixes | 28 calls · 8 min · 240 s | not submitted yet |
-| `submission_4/` | v4 **gamble**: two read-only scouts in parallel, then a fixer | 30 calls · 7 min · 240 s | next to submit (chosen 2026-11-06) |
+| `submission_3/` | v3 **safe**: public Budget-Fit config + prompt fixes | 28 calls · 8 min · 240 s | not submitted |
+| `submission_4/` | v4 **gamble**: two read-only scouts in parallel, then a fixer | 30 calls · 7 min · 240 s | 0.08 (5/58) |
+| `submission_5/` | v5: Budget-Fit base with 6 core tools (graph tools removed) | 28 calls · 8 min · 240 s | 0.15 (9/58) |
+| `submission_6/` | v6: v5 base + v3 prompt fixes + `/tmp` `write_file` fix + `git status` check | 28 calls · 8 min · 240 s | next to submit |
 
 Other folders:
 
@@ -19,7 +21,7 @@ Other folders:
 
 ## Rebuilding a zip
 
-`submission_3/` and `submission_4/` also contain:
+`submission_3/`, `submission_4/`, and `submission_6/` also contain:
 
 - `make_submission.py`: builds `submission.zip` next to itself. On Kaggle it
   writes `/kaggle/working/submission.zip` instead.
