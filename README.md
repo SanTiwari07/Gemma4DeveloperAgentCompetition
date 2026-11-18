@@ -12,16 +12,21 @@ requires (`agent.yaml` at the zip root). Upload that file as it is.
 | `submission_3/` | v3 **safe**: public Budget-Fit config + prompt fixes | 28 calls · 8 min · 240 s | not submitted |
 | `submission_4/` | v4 **gamble**: two read-only scouts in parallel, then a fixer | 30 calls · 7 min · 240 s | 0.08 (5/58) |
 | `submission_5/` | v5: Budget-Fit base with 6 core tools (graph tools removed) | 28 calls · 8 min · 240 s | 0.15 (9/58) |
-| `submission_6/` | v6: v5 base + v3 prompt fixes + `/tmp` `write_file` fix + `git status` check | 28 calls · 8 min · 240 s | next to submit |
+| `submission_6/` | v6: v5 base + v3 prompt fixes + `/tmp` `write_file` fix + `git status` check | 28 calls · 8 min · 240 s | 0.17 (10/58) |
+| `submission_friend/` | Friend's `sub_v5_chanakya_31b` (2-stage full-file pytest, no batching, `0o600` zip mode) | 28 calls · 8 min · 240 s | Kaggle Error (>12h timeout) |
+| `submission_7/` | v7: v6 base + `edit_file` arg order + read-before-edit & concise thoughts (anti-compaction) + multi-variant `docs_src` + 180s cmd timeout | 28 calls · 8 min · 180 s | ready |
+| `submission_8/` | **v8 (OSINT Primary — Recommended)**: v7 base + 1-strike `python3 - <<'PY'` heredoc recovery + `PYTHONPATH=/workspace` `.pth` shadowing fix + `inline_snapshot` collection-error fallback + `git add -N -f` untracked new file gate + `max_output_tokens: 6144` (+2,048 prompt token headroom) | 28 calls · 8 min · 180 s | **next to submit (high-floor `temp: 0.2`)** |
+| `submission_9/` | **v9 (OSINT High-Ceiling `v24` Sampling)**: identical to v8 with `muhammedidris28` `v24` (`0.24` LB) sampling (`temperature: 1.0, top_p: 0.95, top_k: 64`) to break greedy repeat loops | 28 calls · 8 min · 180 s | **ready (high-ceiling `temp: 1.0`)** |
 
-Other folders:
+Other files and folders:
 
+- `OSINT_RESEARCH_REPORT.md`: full OSINT & source-code research report across 52 GitHub repos, 121 Kaggle notebooks, 5,003-team LB dump, and `arXiv:2611.16485v1`.
 - `gemma-4-developer-agent/`: competition data (tasks, harness README, wheels). Not in git: download it from the Kaggle Data page.
 - `lora/`: LoRA fine-tuning pipeline (see `lora/LORA_PLAN.md`).
 
 ## Rebuilding a zip
 
-`submission_3/`, `submission_4/`, and `submission_6/` also contain:
+`submission_3/`, `submission_4/`, `submission_6/`, `submission_7/`, `submission_8/`, and `submission_9/` also contain:
 
 - `make_submission.py`: builds `submission.zip` next to itself. On Kaggle it
   writes `/kaggle/working/submission.zip` instead.
