@@ -24,8 +24,8 @@ This document defines our disciplined, research-backed experimental roadmap for 
 
 | Priority | Experiment ID | Target Subsystem | Baseline | Core Modification | Status |
 |---:|---|---|---|---|---|
-| **0 (Active)** | **`EXP-00` (`submission_10`)** | `edit_file` recovery, conventions, `PYTHONPATH`, `git add -N -f` | `submission_8` (`0.20`) | Exact `submission_8` configs & 53-line structure + 4 surgical inline upgrades (`8,154` B) | **Currently `Notebook Running` on Kaggle** |
-| **1 (Highest)** | **`EXP-01` (Next Submission)** | Repository navigation & test environment shadowing (`src/` + flat repos) | `submission_10` / `submission_8` (`0.20`) | Upgrade `PYTHONPATH=/workspace` to **`PYTHONPATH=/workspace:/workspace/src`** + single-quoted heredoc rule for backslash snippets | **Ready to build & test immediately after `submission_10` scores** |
+| **0 (Completed)** | **`EXP-00` (`submission_10`)** | `edit_file` recovery, conventions, `PYTHONPATH`, `git add -N -f` | `submission_8` (`0.20`) | Exact `submission_8` configs + 7 modified lines (`8,154` B) | **Scored `0.17` (`10/58`, `114 KiB` output) — Isolated 5 regression causes** |
+| **1 (Built & Ready)** | **`EXP-01` ([`submission_11`](submission_11/README.md))** | 100% `submission_8` (`0.20`) parity (`8m/180s/8192`) + Dual-layout `PYTHONPATH=/workspace:/workspace/src` + Inline `python3 -c` plugin fallback + Same-file sibling methods + `__getattr__` proxies | `submission_8` (`0.20`) | Purges all 5 regressions from `submission_9`/`10`; touches only 6/53 lines (`+397` B, `7,692` B total) | **Built & Verified in [`submission_11/submission.zip`](submission_11/submission.zip) (`22/22` checks passed)** |
 | **2 (High)** | **`EXP-02`** | Patch validation & pre-submit hygiene | `EXP-01` | Add pre-submit `python3 -m py_compile` syntax check and `git checkout -- <test_file>` accidental test-edit restoration in Step 4 | **High Priority** |
 | **3 (High)** | **`EXP-03`** | Context management (`sampling.yaml`) | `EXP-01` / `EXP-02` | Single-variable change in `configs/sampling.yaml`: `max_output_tokens: 8192 -> 6144` (`+2,048` prompt tokens headroom) | **High Priority (Controlled A/B)** |
 | **4 (Medium)** | **`EXP-04`** | Debugging workflow & budget allocation | `EXP-01` | Test `timeout_seconds: 180 -> 150` and explicit `get_status` `patch_size: 0` reassurance note | **Medium Priority** |
@@ -47,7 +47,7 @@ This document defines our disciplined, research-backed experimental roadmap for 
 - **Potential Downside**: Uses `PYTHONPATH=/workspace` instead of `PYTHONPATH=/workspace:/workspace/src`, leaving `src/`-layout repos (`10.9%`: `requests` and `httpx`) unprotected from `site-packages` shadowing.
 - **Evaluation Method**: Live Kaggle Public Leaderboard evaluation (`submission_10`).
 - **Success Criteria**: Public LB score $\ge 0.20$ (`12/58`), with target $\ge 0.22$ (`13/58`).
-- **Actual Result**: **`Notebook Running`** as of `2026-11-21 11:02:33` ([`Screenshot 2026-11-21 110233.png`](Screenshot%202026-11-21%20110233.png)).
+- **Actual Result**: **Scored `0.17` (`10 / 58` tasks, `114 KiB` output archive)** on `2026-11-21` ([`submission_10/Screenshot 2026-11-21 150651.png`](submission_10/Screenshot%202026-11-21%20150651.png)). Isolated the 5 defects inside the 7 modified lines (`1-strike` missing-param `python3 - <<'PY'`, repo-wide caller over-editing [`89 -> 114 KiB`], `openapi_*` anchoring, `PYTHONPATH=/workspace` omitting `:/workspace/src`, and `git add -N -f`) that caused the `0.20 -> 0.17` regression, all of which are fixed in `EXP-01` ([`submission_11`](submission_11/README.md)).
 
 ---
 

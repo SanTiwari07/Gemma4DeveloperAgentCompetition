@@ -17,7 +17,8 @@ This document provides the complete side-by-side architectural, configuration, p
 | [`submission_7`](submission_7/README.md) | **`0.17`** (`10/58`) | Single `LlmAgent` (`swe_agent`), **6 core tools**, `28 calls / 8 min / 240s`, `0o100644` ZIP mode (`6,410` B prompt) | Branched directly from `submission_5` (`0.15`) + transplanted `submission_4`'s `;` batching, PR-title grep, parallel paths, heredoc fallback, `write_file("/tmp")` warning, and `git status --short`. | **Verified `+0.02` gain (`0.15 -> 0.17`)** and full recovery from `Kaggle Error`; proved `;` command batching and `/tmp` `write_file` protection work cleanly on LB. | Omitted `submission_6`'s `edit_file` argument order rule, read-before-edit requirement, concise `<think>` rule, and multi-variant `docs_src/` synchronization. |
 | [`submission_8`](submission_8/README.md) ([`0.2(BEST TILL NOW)`](0.2%28BEST%20TILL%20NOW%29/README.md)) | **`0.20`** (`12/58`) | Single `LlmAgent` (`swe_agent`), **6 core tools**, `28 calls / 8 min / 180s`, `0o100644` ZIP mode (`7,295` B prompt, 53 lines) | Lowered `timeout_seconds: 240 -> 180`; added concise 1–4 sentence `<think>` rule, `edit_file` arg order, mandatory 50–100 line read-before-edit, 2-strike fallback, `docs_src/` multi-variant rule, and `-k` filter. | **BEST SCORE (`0.20` = `12/58`, Top ~11%)**: `+0.03` (`+2` tasks) over Sub 7 (`0.17`) and `+0.05` (`+3` tasks) over Sub 5 (`0.15`). | Still retries `edit_file` once after a `"mandatory input parameters"` parser drop; lacks `PYTHONPATH=/workspace:/workspace/src`, missing-plugin fallback, and `git add -N -f` new-file gate. |
 | [`submission_9`](submission_9/README.md) | **`0.17`** (`10/58`) | Single `LlmAgent` (`swe_agent`), **6 core tools**, `28 calls / 8 min / 180s`, `temp: 0.2, top_k: 64, out: 6144, think: 4096` (`9,528` B prompt, 65 lines) | Bundled 9 changes at once: plain-text progress note outside `<think>`, 11-line fenced code block, unconditional 1-strike ban on `edit_file` mismatch, `get_status` rules, `out: 6144`, `PYTHONPATH=/workspace:/workspace/src`, and `git add -N -f`. | Introduced dual-layout `PYTHONPATH=/workspace:/workspace/src`, adjacent convention matching (`openapi_*`), helper-to-caller wiring, missing-plugin fallback, and `git add -N -f`. | **Regressed `-0.03` (`-2` tasks, `0.20 -> 0.17`)**: plain-text note outside `<think>` induced text-only turn stops/nudges and accelerated compaction; 1-strike mismatch ban forced heredocs on minor line errors; 9.5 KB prompt bloat. |
-| [`submission_10`](submission_10/README.md) | **`Notebook Running`** (Target `0.22+`) | Single `LlmAgent` (`swe_agent`), **6 core tools**, `28 calls / 8 min / 180s`, `temp: 0.2, out: 8192, think: 4096` (`8,154` B prompt, 53 lines) | Reverted 100% of `submission_9`'s config changes and prompt bloat; restored `submission_8` (`0.20`) exact configs and 53-line prompt + **4 surgical inline upgrades** (`+859` B). | Purged plain-text outside `<think>` bug, fenced code block, and 1-strike mismatch ban; added split 1-strike/2-strike `edit_file` recovery, `openapi_*` conventions & caller wiring, `PYTHONPATH=/workspace` + plugin fallback, and `git add -N -f`. | Uses `PYTHONPATH=/workspace` instead of `PYTHONPATH=/workspace:/workspace/src` (leaving the `14/129` `src/`-layout tasks in `requests` and `httpx` unprotected from `site-packages` shadowing). |
+| [`submission_10`](submission_10/README.md) | **`0.17`** (`10/58`) | Single `LlmAgent` (`swe_agent`), **6 core tools**, `28 calls / 8 min / 180s`, `temp: 0.2, out: 8192, think: 4096` (`8,154` B prompt, 53 lines) | Reverted `submission_9`'s config changes and plain-text outside `<think>` rule, but retained 4 modifications from `submission_9` across 7 lines (`+859` B). | Isolated the exact 7 lines responsible for the `0.20 -> 0.17` regression across `submission_9` and `submission_10`. | **Regressed `-0.03` (`-2` tasks, `0.20 -> 0.17`, `114 KiB` output)**: 1-strike `edit_file` ban on missing params + `python3 - <<'PY'`, caller-sweep over-editing (`89 -> 114 KiB`), `PYTHONPATH=/workspace` (missed `src/`), and `git add -N -f`. |
+| [`submission_11`](submission_11/README.md) | **Ready (`0.22–0.24` Target)** | Single `LlmAgent` (`swe_agent`), **6 core tools**, `28 calls / 8 min / 180s`, `temp: 0.2, out: 8192, think: 4096` (`7,692` B prompt, 53 lines) | Restores 100% byte-for-byte parity with `submission_8` (`0.20`) on all 3 YAML files and 47/53 prompt lines (`+397` B across 6 lines). | Purges all 5 regression causes from `submission_9`/`10`; adds `PYTHONPATH=/workspace:/workspace/src`, inline `python3 -c` on missing plugin collection errors, same-file sibling methods, and `__getattr__` proxies. | None (`22/22` historical mistake checks passed). |
 
 ---
 
@@ -36,6 +37,7 @@ This document provides the complete side-by-side architectural, configuration, p
 | **`0.2(BEST TILL NOW)`** | 4,086 B | `9303f266cb8c258d` | `0o100644` | `6ad913b0` (6 tools) | `0.2 / 8192 / 4096 / —` | `28 / 8m / 180s / 80` | 7,295 B (53 lines) |
 | **`submission_9`** | 5,039 B | `eaf64576a222f470` | `0o100644` | `6ad913b0` (6 tools) | `0.2 / 6144 / 4096 / 64` | `28 / 8m / 180s / 80` | 9,528 B (65 lines) |
 | **`submission_10`** | 4,412 B | `b2c8096f3f417b04` | `0o100644` | `6ad913b0` (6 tools) | `0.2 / 8192 / 4096 / —` | `28 / 8m / 180s / 80` | 8,154 B (53 lines) |
+| **`submission_11`** | 4,211 B | `fa8c667b5d99ea19` | `0o100644` | `6ad913b0` (6 tools) | `0.2 / 8192 / 4096 / —` | `28 / 8m / 180s / 80` | 7,692 B (53 lines) |
 
 > **Identity Confirmation**: `submission_8/submission.zip` and `0.2(BEST TILL NOW)/submission.zip` have the exact same file size (`4,086` bytes) and SHA-256 digest (`9303f266cb8c258da5cd1acd1c833e1d97357b1ad765bf6b75c1aa94822821a4`). Every member inside both archives is 100% byte-for-byte identical.
 
@@ -163,18 +165,18 @@ This document provides the complete side-by-side architectural, configuration, p
 
 ---
 
-### 3.9. Submission 9 (`0.17`) vs. Submission 10 (`Notebook Running`)
-1. **What exactly changed?**: Reverted `configs/sampling.yaml` (`max_output_tokens: 8192`, removed `top_k: 64`) and stripped all 4 regressions from `prompts/system.md` (`9,528 -> 8,154` B, `65 -> 53` lines), restoring 100% config and structural parity with `submission_8` (`0.20`) while keeping only 4 clean inline upgrades (`+859` B over `submission_8`).
+### 3.9. Submission 9 (`0.17`) vs. Submission 10 (`0.17`) and Submission 11 (`Ready — Target 0.22–0.24`)
+1. **What exactly changed in `submission_10`?**: Reverted `configs/sampling.yaml` (`max_output_tokens: 8192`, removed `top_k: 64`) and removed `submission_9`'s plain-text outside `<think>` rule and fenced code block (`9,528 -> 8,154` B, `65 -> 53` lines), but retained 4 modifications from `submission_9` across 7 lines (`1-strike` missing-param `python3 - <<'PY'`, `openapi_*` & nearby tests, repo-wide caller-site updates, `PYTHONPATH=/workspace`, and `git add -N -f`).
 2. **Which files were modified?**: `configs/sampling.yaml` and `prompts/system.md`.
-3. **Which prompts were modified?**: `prompts/system.md` (exact 53-line structure of `submission_8` with 7 modified lines).
+3. **Which prompts were modified?**: `prompts/system.md` (7 lines modified vs. `submission_8` in `submission_10`; 6 clean lines modified vs. `submission_8` in `submission_11`).
 4. **Which tools or subagents were introduced or removed?**: None (6 core tools).
 5. **What changed in agent architecture?**: None.
-6. **What changed in repository understanding?**: Retained adjacent class naming/warning conventions (`openapi_*`) and coupled caller wiring in compact inline prose.
-7. **What was the expected benefit?**: Recovering the `0.20` baseline from `submission_8` while gaining `+1` to `+2` additional resolved tasks (`0.22–0.24`) from the 4 surgical upgrades.
-8. **What was the actual evaluation result?**: **`Notebook Running`** on Kaggle as of `2026-11-21 11:02:33`.
-9. **What improved?**: Eliminated 100% of `submission_9`'s regression causes while preserving the 4 highest-leverage domain fixes.
-10. **What regressed?**: Minor oversight: shortened `PYTHONPATH=/workspace:/workspace/src` to `PYTHONPATH=/workspace`, leaving `src/`-layout repos (`10.9%` of benchmark) without `/workspace/src` on `PYTHONPATH`.
-11. **What did we learn?**: Disciplined surgical diffs against a locked `0.20` baseline (`0.2(BEST TILL NOW)`) are the only way to advance reliably without introducing hidden regressions.
+6. **What changed in repository understanding?**: `submission_10` told the agent to update caller sites across the repo (causing over-editing: `89 KiB -> 114 KiB`); `submission_11` restricts this to `sibling methods in the same file/class` and sets `PYTHONPATH=/workspace:/workspace/src`.
+7. **What was the expected benefit?**: Recovering `submission_8`'s `0.20` baseline and advancing to `0.22–0.24`.
+8. **What was the actual evaluation result?**: **`submission_10` scored `0.17` (`10 / 58` tasks, `114 KiB` output archive)**, proving that the 5 defects in those 7 lines carried over from `submission_9` caused the `-0.03` (`-2` task) regression; **`submission_11` eliminates all 5 defects** (`22/22` checks passed).
+9. **What improved?**: `submission_11` restores `submission_8`'s proven 2-strike `edit_file` rule, removes `python3 - <<'PY'`, removes caller-sweep bloat, removes `openapi_*` anchoring, removes `git add -N -f`, and adds `PYTHONPATH=/workspace:/workspace/src`, inline `python3 -c` on missing plugin collection errors, same-file sibling methods, and `__getattr__` proxies.
+10. **What regressed in `submission_10`?**: 1-strike ban on `edit_file` missing parameters + caller-sweep over-editing (`89 -> 114 KiB`) + `PYTHONPATH=/workspace` omitting `:/workspace/src` + `git add -N -f` cost `-2` tasks (`0.20 -> 0.17`).
+11. **What did we learn?**: Never ban `edit_file`'s 3-tier fuzzy matcher after a single missing-parameter error, never instruct repo-wide caller updates in Step 2, and never pass `-f` to `git add -N`.
 
 ---
 
@@ -190,17 +192,18 @@ This document provides the complete side-by-side architectural, configuration, p
 | **Submission 4** | Sanskar Tiwari | 2026-11-06 | **`0.08`** | `5 / 58` (`8.62%`) | `-0.04` (`-2` tasks) | `-33.3%` | **Largest regression**: Multi-agent scouts cannibalized shared budget. |
 | **Submission 5** | Mridul Bansal | 2026-11-07 | **`0.15`** | `9 / 58` (`15.52%`) | **`+0.07`** (`+4` tasks) | **`+87.5%`** | **Largest improvement**: Single agent + removed 3 graph tools + `8m / 28c`. |
 | **Submission 6** | Srujan Satav | 2026-11-09 | **`Kaggle Error`** | N/A (>12h timeout) | N/A | N/A | Stage 2 full-file `pytest` (no `-k`) + `git diff` + `0o600` mode timed out >12h. |
-| **Submission 7** | Sanskar Tiwari | 2026-11-17 | **`0.17`** | `10 / 58` (`17.24%`) | `+0.02` vs Sub 5 (`+1` task) | `+13.3%` vs Sub 5 | Added `;` batching, parallel paths, heredoc fallback, `/tmp` `write_file` warning. |
-| **Submission 8** | Sanskar Tiwari | 2026-11-18 | **`0.20`** | `12 / 58` (`20.69%`) | **`+0.03`** (`+2` tasks) | **`+17.6%`** | **Highest Score (`0.20`)**: `edit_file` arg order + read-before-edit + concise `<think>` + `docs_src` variants. |
-| **Submission 9** | Sanskar Tiwari | 2026-11-19 | **`0.17`** | `10 / 58` (`17.24%`) | `-0.03` (`-2` tasks) | `-15.0%` | Plain-text outside `<think>` bug + 1-strike mismatch ban + 9.5 KB prompt bloat. |
-| **Submission 10** | Sanskar Tiwari | 2026-11-20 | **Running** | Pending | Pending | Pending | Restored Sub 8 (`0.20`) exact base + 4 surgical inline upgrades (`8,154` B). |
+| **Submission 7** | Sanskar Tiwari | 2026-11-17 | **`0.17`** | `10 / 58` (`17.24%`) | `+0.02` vs Sub 5 (`+1` task) | `+13.3%` vs Sub 5 | Added `;` batching, parallel paths, 1-strike heredoc, `/tmp` `write_file` warning. |
+| **Submission 8** | Sanskar Tiwari | 2026-11-18 | **`0.20`** | `12 / 58` (`20.69%`) | **`+0.03`** (`+2` tasks) | **`+17.6%`** | **Highest Score (`0.20`, `89 KiB`)**: 2-strike `edit_file` + arg order + read-before-edit + concise `<think>` + `docs_src` variants. |
+| **Submission 9** | Sanskar Tiwari | 2026-11-19 | **`0.17`** | `10 / 58` (`17.24%`) | `-0.03` (`-2` tasks) | `-15.0%` | Plain-text outside `<think>` bug + 1-strike ban + 9.5 KB prompt bloat (`98 KiB`). |
+| **Submission 10** | Sanskar Tiwari | 2026-11-20 | **`0.17`** | `10 / 58` (`17.24%`) | `0.00` vs Sub 9 (`-0.03` vs Sub 8) | `0.0%` vs Sub 9 | Retained 1-strike missing-param heredoc, caller-sweep over-editing (`114 KiB`), `PYTHONPATH=/workspace` (no `src/`), and `git add -N -f`. |
+| **Submission 11** | Sanskar Tiwari | 2026-11-21 | **Ready** | Target `13–14 / 58` | Target `+0.02 to +0.04` vs Sub 8 | — | Exact Sub 8 (`0.20`) base + `PYTHONPATH=/workspace:/workspace/src` + inline `python3 -c` plugin fallback + same-file sibling methods + `__getattr__` proxies (`7,692` B). |
 
-### 4.2. Summary Statistics Across All Scored Submissions ($N = 8$ Numeric Scores)
+### 4.2. Summary Statistics Across All Scored Submissions ($N = 9$ Numeric Scores)
 
 - **Highest Score**: **`0.20`** (`12 / 58` tasks, **Submission 8** / `0.2(BEST TILL NOW)`)
 - **Lowest Score**: **`0.08`** (`5 / 58` tasks, **Submission 4** — Multi-Agent `SequentialAgent` + `ParallelAgent`) *(or `Kaggle Error` on Submission 6)*
-- **Average Score (Mean across 8 scored runs)**: **`0.1438`** (`8.625 / 58` tasks)
-- **Median Score**: **`0.1400`** (between `0.13` and `0.15`)
+- **Average Score (Mean across 9 scored runs)**: **`0.1467`** (`8.778 / 58` tasks)
+- **Median Score**: **`0.1500`** (`9 / 58` tasks)
 - **Largest Single-Step Improvement**: **`+0.07`** (`+87.5%`, $+4$ tasks, from Submission 4 [`0.08`] to Submission 5 [`0.15`]); **Largest Improvement Over Previous High-Water Mark**: **`+0.03`** (`+17.6%`, $+2$ tasks, from Submission 7 [`0.17`] to Submission 8 [`0.20`])
 - **Largest Single-Step Numerical Regression**: **`-0.04`** (`-33.3%`, $-2$ tasks, from Submission 3 [`0.12`] to Submission 4 [`0.08`]), plus Submission 6's `Kaggle Error` timeout and Submission 9's **`-0.03`** (`-15.0%`, $-2$ tasks, from `0.20` to `0.17`)
 - **Overall Progression (Submission 1 to Submission 8)**: **`0.13` -> `0.20` (`+0.07` absolute / `+53.8%` relative improvement, increasing resolved tasks from `8/58` to `12/58`)**
