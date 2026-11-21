@@ -1,37 +1,181 @@
-# Gemma 4 Developer Agent — Submissions & Research Pipeline
+# Google Gemma 4 Developer Agent Competition — Master Research & Forensic Documentation
 
-Kaggle competition: https://www.kaggle.com/competitions/gemma-4-developer-agent
+## 1. Competition Overview and Project Objective
 
-Every submission folder holds a competition-compliant `submission.zip` (`agent.yaml` at the root, `0o100644` permissions, zero stray braces in prompts). Upload that file directly or run `kaggle_notebook.ipynb` / `make_submission.py`.
+- **Competition**: [Google - The Gemma 4 Developer Agent Competition](https://www.kaggle.com/competitions/gemma-4-developer-agent/overview) (Hosted by Google DeepMind on Kaggle)
+- **Official Links**:
+  - [Overview](https://www.kaggle.com/competitions/gemma-4-developer-agent/overview) | [Rules](https://www.kaggle.com/competitions/gemma-4-developer-agent/rules) | [Data](https://www.kaggle.com/competitions/gemma-4-developer-agent/data) | [Code](https://www.kaggle.com/competitions/gemma-4-developer-agent/code) | [Discussions](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion) | [Models](https://www.kaggle.com/competitions/gemma-4-developer-agent/models)
+- **Authoritative Harness Reference**: [`gemma-4-developer-agent/HARNESS_README.md`](gemma-4-developer-agent/HARNESS_README.md) (`swegemma` + `adk-submission` + `adk-eval-core`)
+- **Primary Objective**: Build an autonomous software engineering agent powered by a single supported quantized Gemma 4 model (`gemma-4-31b-it-qat-w4a16-ct`, `gemma-4-12b-it-qat-w4a16-ct`, `gemma-4-e4b-it-qat-w4a16-ct`, or `gemma-4-e2b-it-qat-w4a16-ct`) capable of independently navigating unfamiliar Python repositories, diagnosing bugs or feature specifications, running targeted verification inside air-gapped Docker sandboxes, and submitting unified git diffs (`submit_patch`) that pass hidden maintainer test suites (`task.test_patch`).
 
-## Submission Progression & Leaderboard Results
+### Core Competition & Hardware Constraints
 
-| Folder | Description & Key Architectural Changes | Per-Task Budget | Public LB Score |
-|---|---|---|---|
-| `submission_1/` | v1, "First submission" (2026-10-25): 9 tools (incl. graph tools), `temp: 0.3`, `out: 12288`, `think: 4096` | 50 calls · 6 min · 120 s | **0.13** (8/58) |
-| `submission_2/` | v2, "Second Submission" (2026-10-27): 9 tools, `thinking_budget: 768` | 50 calls · 6 min · 120 s | **0.13** (8/58) |
-| `submission_3/` | v3 **safe**: public Budget-Fit config + prompt fixes (still 9 tools) | 28 calls · 8 min · 240 s | not submitted |
-| `submission_4/` | v4 **gamble**: `SequentialAgent` + `ParallelAgent` (2 read-only scouts + fixer) | 30 calls · 7 min · 240 s | **0.08** (5/58) |
-| `submission_5/` | v5: Budget-Fit base with **6 core tools** (3 broken/high-latency graph tools removed), `temp: 0.2` | 28 calls · 8 min · 240 s | **0.15** (9/58) |
-| `submission_6/` | v6: v5 base + `;` command batching + `/tmp` `write_file` warning + `git status --short` | 28 calls · 8 min · 240 s | **0.17** (10/58) |
-| `submission_friend/` | Friend's `sub_v5_chanakya_31b` (2-stage full-file pytest, no batching, `0o600` zip mode) | 28 calls · 8 min · 240 s | **Kaggle Error** (>12h timeout) |
-| `submission_7/` | v7: v6 base + `edit_file` arg order (`filepath, old_string, new_string`) + read-before-edit (50–100 lines) + concise thinking (1–4 sentences) + multi-variant `docs_src` + `timeout_seconds: 180` | 28 calls · 8 min · 180 s | **0.20** (12/58, verified 2026-11-18) |
-| `submission_8_v1_backup/` | Preserved backup of initial v8 draft (prose 1-strike fallback, flat-only `PYTHONPATH=/workspace`, `max_output_tokens: 6144`, `temp: 0.2`) | 28 calls · 8 min · 180 s | preserved backup |
-| `submission_8/` | **v8 (Improved Research-Driven Primary — Recommended)**: v7 (`0.20` LB) + **exact 6-line `python3 - <<'PY'` heredoc fallback template** (`assert s.count(old) == 1` + `py_compile`) + **dual-layout `PYTHONPATH=/workspace:/workspace/src`** (fixes both `.pth` `/root/repo` shadowing on 89.1% flat repos and `site-packages` shadowing on 10.9% `src/` repos) + **coupled multi-file & helper call-site propagation** + **repo naming convention matching** (`openapi_*`, warning templates) + **1-line compaction-safe progress note** + `get_status` `patch_size: 0` awareness + `inline_snapshot`/`dirty_equals` fallback + `git add -N -f` new-file gate + `max_output_tokens: 6144`, `top_k: 64`, `temp: 0.2` | 28 calls · 8 min · 180 s | **Ready to submit (Target: 0.24–0.25+)** |
-| `submission_9/` | **v9 (Controlled `T=1.0` Ablation Twin)**: v8 initial prompt with `muhammedidris28` `v24` sampling (`temperature: 1.0, top_p: 0.95, top_k: 64`) | 28 calls · 8 min · 180 s | preserved (`temp: 1.0` variant) |
+| Constraint Category | Enforced Competition Specification |
+|---|---|
+| **Compute Hardware** | `4 x NVIDIA L4 GPUs` (`24 GB` VRAM/GPU = `96 GB` total VRAM), `vLLM 0.19.1` (`tensor_parallel_size=4`, `max_model_len=32768`, `tool_call_parser="gemma4"`, `reasoning_parser="gemma4"`). |
+| **Container Sandboxes** | Two-phase hermetic evaluation (`Container A` for agent execution, `Container B` for verification), `4 GiB` RAM, `2 vCPUs`, `network_mode="none"` (100% offline/air-gapped). |
+| **Total Execution Budget** | **12 hours maximum wall-clock runtime** across all evaluation tasks (`~120` tasks total; `K = 58` tasks on the Public Leaderboard split), including container setup but excluding Phase 2 patch verification. |
+| **Evaluation Metric** | Binary `PASS/FAIL` per task (`pytest` exit code `0` + JUnit XML validation of `FAIL_TO_PASS` and `PASS_TO_PASS` tests). Public LB score is truncated to 2 decimal places: $\text{Score} = \lfloor 100 \times k / 58 \rfloor / 100$. |
+| **Submission Contract** | Declarative-only ZIP archive (`submission.zip`, unpacked size `< 3 GiB`) with `agent.yaml` at the root (`0o100644` permissions). Supports prompts (`.md`), sampling/eval configs (`.yaml`), sub-agents, ADK `skills/`, and `.safetensors` PEFT LoRA adapters (`max_lora_rank <= 128`). |
 
-## Repository Structure
+---
 
-- `OSINT_RESEARCH_REPORT.md`: Comprehensive technical report covering 195+ GitHub repositories, 130+ Kaggle notebooks, the Nov 17, 2026 5,940-team Leaderboard census, Paper Track empirical studies (`M4-on-Github` `EXP-001..083`, `kapch1980` `v8b` `0.24` LB, `SebAustin` `sound71`, `Aeterna` 1,350-episode study, `lspecian` 6,000-episode study, `arXiv:2611.16485v1`), comparative matrices of Submissions 7, 8, and 9, adopted vs. rejected techniques, 129-task benchmark audits, and the roadmap beyond `0.25`.
-- `submission_8/make_submission.py`: Self-contained reproducible builder and validator for the improved Submission 8 (`submission_8/submission.zip`, `5,039` bytes, `sha256=eaf64576a222f470...`).
-- `submission_8/verify_submission.py`: Automated verification suite that validates archive structure, permissions (`0o644`), ADK schema rules, and audits hazard coverage across all 129 benchmark tasks in `gemma-4-developer-agent/tasks.jsonl`.
-- `submission_8/kaggle_notebook.ipynb`: Single-cell offline CPU notebook ready to import and run on Kaggle.
-- `gemma-4-developer-agent/`: Competition dataset (`tasks.jsonl`, `HARNESS_README.md`, `graphs/`, `embeddings/`, `wheels/`, `sandbox/`).
-- `lora/`: LoRA fine-tuning pipeline and architectural plan (`lora/LORA_PLAN.md`).
+## 2. Project Directory Structure and Documentation Sitemap
 
-## Rebuilding & Verifying `submission_8/submission.zip`
-
-```powershell
-python submission_8/make_submission.py
-python submission_8/verify_submission.py
+```text
+Google Gemma 4/
+│
+├── README.md                                 # Main project entry point, sitemap, and update policy
+├── SUBMISSION_COMPARISON.md                  # Complete 10-submission comparison, diffs & statistics
+├── EXPERIMENT_EVOLUTION.md                   # Chronological evolution & answers to 16 forensic questions
+├── BEST_MODEL_ANALYSIS.md                    # Deep technical dissection of the 0.20 best solution
+├── ROOT_CAUSE_ANALYSIS.md                    # Issue-level 14-category failure audit & post-mortems
+├── FUTURE_ROADMAP.md                         # Prioritized controlled experiments (EXP-00 to EXP-07)
+├── RESEARCH_REFERENCES.md                    # External research across 195+ repos & Paper Track studies
+├── OSINT_RESEARCH_REPORT.md                  # Detailed competitive intelligence & leaderboard audit
+├── Screenshot 2026-11-21 110233.png          # Master Kaggle Submissions tab screenshot (all 10 runs)
+│
+├── 0.2(BEST TILL NOW)/                       # Preserved untouched baseline (Score: 0.20, 12/58 tasks)
+│   ├── README.md                             # Best Score baseline documentation & full source listing
+│   └── submission.zip                        # Verified 0.20 archive (sha256=9303f266cb8c258d...)
+│
+├── submission_1/                             # Sub 1 (Sanskar Tiwari, 2026-10-25) -> Score: 0.13 (8/58)
+│   ├── README.md
+│   ├── Screenshot 2026-11-21 105333.png
+│   └── submission.zip
+│
+├── submission_2/                             # Sub 2 (Sanskar Tiwari, 2026-10-27) -> Score: 0.13 (8/58)
+│   ├── README.md
+│   ├── Screenshot 2026-11-21 105431.png
+│   └── submission.zip
+│
+├── submission_3/                             # Sub 3 (Mridul Bansal, 2026-11-05)  -> Score: 0.12 (7/58)
+│   ├── README.md
+│   ├── Screenshot 2026-11-21 105509.png
+│   └── submission.zip
+│
+├── submission_4/                             # Sub 4 (Sanskar Tiwari, 2026-11-06) -> Score: 0.08 (5/58)
+│   ├── README.md
+│   ├── Screenshot 2026-11-21 105557.png
+│   └── submission.zip
+│
+├── submission_5/                             # Sub 5 (Mridul Bansal, 2026-11-07)  -> Score: 0.15 (9/58)
+│   ├── README.md
+│   ├── Screenshot 2026-11-21 105645.png
+│   └── submission.zip
+│
+├── submission_6/                             # Sub 6 (Srujan Satav, 2026-11-09)   -> Kaggle Error (>12h)
+│   ├── README.md
+│   ├── Screenshot 2026-11-21 105802.png
+│   └── submission.zip
+│
+├── submission_7/                             # Sub 7 (Sanskar Tiwari, 2026-11-17) -> Score: 0.17 (10/58)
+│   ├── README.md
+│   ├── Screenshot 2026-11-21 105837.png
+│   └── submission.zip
+│
+├── submission_8/                             # Sub 8 (Sanskar Tiwari, 2026-11-18) -> Score: 0.20 (12/58, BEST)
+│   ├── README.md
+│   ├── Screenshot 2026-11-21 105914.png
+│   └── submission.zip
+│
+├── submission_9/                             # Sub 9 (Sanskar Tiwari, 2026-11-19) -> Score: 0.17 (10/58)
+│   ├── README.md
+│   ├── Screenshot 2026-11-21 105957.png
+│   └── submission.zip
+│
+├── submission_10/                            # Sub 10 (Sanskar Tiwari, 2026-11-20) -> Notebook Running
+│   ├── README.md
+│   ├── files/                                # Source YAML & system.md files for Submission 10
+│   ├── make_submission.py                    # Reproducible deterministic ZIP builder
+│   ├── verify_submission.py                  # 12-point historical error torture suite & GPU simulator
+│   ├── kaggle_notebook.ipynb                 # Single-cell Kaggle submission notebook
+│   └── submission.zip                        # Surgical v10 archive (sha256=b2c8096f3f417b04...)
+│
+├── gemma-4-developer-agent/                  # Official competition dataset, harness docs & starter kit
+│   ├── HARNESS_README.md
+│   ├── tasks.jsonl                           # 129 public benchmark tasks (fastapi, rich, requests, httpx)
+│   ├── sample_submission/                    # Official starter kit baseline
+│   ├── graphs/                               # 127 precomputed AST/call graph JSONs
+│   ├── embeddings/                           # 127 precomputed node embedding NPZ archives
+│   ├── sandbox/                              # Container setup scripts
+│   └── wheels/                               # Offline Python wheelhouse
+│
+└── lora/                                     # PEFT LoRA SFT data conversion, packaging & vLLM verification
+    ├── LORA_PLAN.md
+    ├── sft_common.py
+    ├── trajectories_to_sft.py
+    ├── package_lora_submission.py
+    └── check_vllm_adapter.py
 ```
+
+---
+
+## 3. Historical Submission List and Score Progression
+
+All ten submissions correspond directly to the chronological entries on our official Kaggle Submissions page ([`Screenshot 2026-11-21 110233.png`](Screenshot%202026-11-21%20110233.png)):
+
+| Sub # | Folder & README Link | Submitter | Date | Architecture & Key Changes | Per-Task Budget | Public LB Score | Screenshot |
+|---:|---|---|---|---|---|---:|---|
+| **1** | [`submission_1/README.md`](submission_1/README.md) | Sanskar Tiwari | 2026-10-25 | Single `LlmAgent` (`swe_fix_agent`), **9 tools** (incl. 3 graph tools), `temp: 0.3, out: 12288, think: 4096`, 25-line maintainer prompt (`4,020` B) | `50 calls · 6 min · 120s` | **`0.13`** (`8/58`) | [`Screenshot`](submission_1/Screenshot%202026-11-21%20105333.png) |
+| **2** | [`submission_2/README.md`](submission_2/README.md) | Sanskar Tiwari | 2026-10-27 | Single `LlmAgent`, **9 tools**, slashed `thinking_budget: 768`, `out: 8192`, 19-line "Edit Early" prompt (`2,905` B) with Call-15 edit deadline | `50 calls · 6 min · 120s` | **`0.13`** (`8/58`) | [`Screenshot`](submission_2/Screenshot%202026-11-21%20105431.png) |
+| **3** | [`submission_3/README.md`](submission_3/README.md) | Mridul Bansal | 2026-11-05 | `falsify_clock_agent`, **9 tools**, `temp: 0.2, out: 6144, think: 2048`; 6-stage ceremony writing `/tmp/contract.txt` & `/tmp/repro.py` via `write_file` | `28 calls · 5 min · 120s` | **`0.12`** (`7/58`) | [`Screenshot`](submission_3/Screenshot%202026-11-21%20105509.png) |
+| **4** | [`submission_4/README.md`](submission_4/README.md) | Sanskar Tiwari | 2026-11-06 | Multi-Agent: `SequentialAgent` -> `ParallelAgent` (`scout_locate` + `scout_spec`) -> `fixer` (`6,567` B ZIP, 11 files); authored key rules in `fixer.md` | `30 calls · 7 min · 240s` | **`0.08`** (`5/58`) | [`Screenshot`](submission_4/Screenshot%202026-11-21%20105557.png) |
+| **5** | [`submission_5/README.md`](submission_5/README.md) | Mridul Bansal | 2026-11-07 | **Breakthrough Base**: Single `LlmAgent` (`swe_agent`), **6 core tools** (3 graph tools removed from `agent.yaml`), `temp: 0.2, out: 8192, think: 4096` (`4,531` B) | `28 calls · 8 min · 240s` | **`0.15`** (`9/58`) | [`Screenshot`](submission_5/Screenshot%202026-11-21%20105645.png) |
+| **6** | [`submission_6/README.md`](submission_6/README.md) | Srujan Satav | 2026-11-09 | Sub 5 + `edit_file` arg order + 2-strike fallback + **2-stage full-file `pytest` (no `-k`)** + `git diff` + `0o600` ZIP permissions (`6,803` B) | `28 calls · 8 min · 240s` | **`Kaggle Error`** (>12h) | [`Screenshot`](submission_6/Screenshot%202026-11-21%20105802.png) |
+| **7** | [`submission_7/README.md`](submission_7/README.md) | Sanskar Tiwari | 2026-11-17 | Sub 5 + `;` command batching + PR-title grep + parallel code paths + heredoc fallback + `/tmp` `write_file` warning + `git status --short` (`6,410` B) | `28 calls · 8 min · 240s` | **`0.17`** (`10/58`) | [`Screenshot`](submission_7/Screenshot%202026-11-21%20105837.png) |
+| **8** | [`submission_8/README.md`](submission_8/README.md) & [`0.2(BEST TILL NOW)/README.md`](0.2%28BEST%20TILL%20NOW%29/README.md) | Sanskar Tiwari | 2026-11-18 | **Best Performing Solution**: Sub 7 + concise 1–4 sentence `<think>` + `edit_file` arg order + mandatory 50–100 line read-before-edit + 2-strike fallback + `docs_src/` variants + `-k` filter (`7,295` B) | `28 calls · 8 min · 180s` | **`0.20`** (`12/58`) | [`Screenshot`](submission_8/Screenshot%202026-11-21%20105914.png) |
+| **9** | [`submission_9/README.md`](submission_9/README.md) | Sanskar Tiwari | 2026-11-19 | Sub 8 + 9 bundled OSINT changes: plain-text progress note outside `<think>`, 11-line code block, 1-strike ban on line mismatch, `out: 6144, top_k: 64` (`9,528` B) | `28 calls · 8 min · 180s` | **`0.17`** (`10/58`) | [`Screenshot`](submission_9/Screenshot%202026-11-21%20105957.png) |
+| **10** | [`submission_10/README.md`](submission_10/README.md) | Sanskar Tiwari | 2026-11-20 | **Surgical v10**: Restores 100% of Sub 8 (`0.20`) exact configs & 53-line prompt structure + **4 inline upgrades**: split 1/2-strike `edit_file` recovery, `openapi_*` conventions & caller wiring, `PYTHONPATH=/workspace` + plugin fallback, `git add -N -f` (`8,154` B) | `28 calls · 8 min · 180s` | **`Notebook Running`** (Target `0.22+`) | [`Main Screenshot`](Screenshot%202026-11-21%20110233.png) |
+
+---
+
+## 4. Major Milestones, Important Discoveries, and Known Issues
+
+### Major Project Milestones
+1. **Milestone 1 — Initial Single-Agent Baseline (`Submission 1`, 2026-10-25, Score `0.13`)**: Removed the starter kit's 1-minute toy cap, `code_analyzer` sub-agent, and zero-weight LoRAs to solve `8/58` tasks.
+2. **Milestone 2 — 6-Tool "Budget-Fit" Breakthrough (`Submission 5`, 2026-11-07, Score `0.15`)**: Undeclared the 3 code-graph tools in `agent.yaml` and standardized the `28 calls / 8 min` single-agent configuration, jumping `+0.07` (`+4` tasks) over Submission 4's multi-agent `0.08`.
+3. **Milestone 3 — Batched Exploration & Heredoc Recovery (`Submission 7`, 2026-11-17, Score `0.17`)**: Added `;` command batching, parallel code-path updates, `write_file("/tmp")` protection, and `python3` heredoc fallback to reach `10/58` tasks.
+4. **Milestone 4 — Verified `0.20` Tier-2 Peak (`Submission 8` / `0.2(BEST TILL NOW)`, 2026-11-18, Score `0.20`)**: Added `edit_file` argument order, mandatory 50–100 line read-before-edit, concise 1–4 sentence `<think>` discipline, and `docs_src/` multi-variant synchronization to reach `12/58` tasks (Top ~11% of 5,940 teams, within 2 tasks of the `0.24` global leaderboard ceiling).
+5. **Milestone 5 — Regression Forensics & Surgical v10 (`Submission 9 -> Submission 10`, 2026-11-20)**: Diagnosed why `submission_9` regressed to `0.17` and deployed the clean 53-line `submission_10` (`Notebook Running`).
+
+### Important Technical Discoveries
+1. **Why Undeclaring the 3 Graph Tools in `agent.yaml` Matters**: In `swegemma`, `_extract_declared_tools(agent)` inspects `agent.yaml` before building the initial user prompt. Removing `get_code_neighbors`, `search_similar_code`, and `get_code_subgraph` from `agent.yaml` suppresses Section 6 (`## Code Intelligence Tools`) from the user prompt and eliminates graph tool failures (including the 158 missing `AsyncFunctionDef` nodes in `swegemma` 0.2.7).
+2. **The `write_file("/tmp/...")` Path-Stripping Trap**: `swegemma/tools/workspace.py` strips leading `/` on all file tool paths, so `write_file("/tmp/repro.py", ...)` writes `/workspace/tmp/repro.py` into the repository working tree (where `submit_patch`'s `git add -N .` includes it in the graded patch, while `run_command("python /tmp/repro.py")` fails with `FileNotFoundError`).
+3. **The vLLM `Gemma4ToolParser` `<|"|>` Backtick Bug**: When `new_string` contains backticks (`40.3%` of benchmark patches), `gemma4_tool_parser.py` can mistake a backtick for `<|"|>`, swallow `,old_string:...`, and return `"mandatory input parameters are not present: old_string"`. Passing `filepath, old_string, new_string` in exact order, avoiding trailing backticks, and switching on the first missing-parameter error to a quoted `python3 - <<'PY'` heredoc recovers ~75% of lost `edit_file` calls.
+4. **Why Plain-Text Progress Notes Outside `<think>` Fail (`submission_3` & `submission_9`)**: Instructing `gemma-4-31b-it` to write visible plain-text `STATE:` or progress lines outside `<think>` before tool calls causes the model to finish its turn after the plain text without emitting a `<|tool_call>` tag, burning turns and continuation nudges.
+
+### Known Issues Under Active Mitigation
+1. **Dual-Layout `PYTHONPATH` Gap in `submission_10`**: `submission_10` prefixes test commands with `PYTHONPATH=/workspace` (protecting the `89.1%` flat-layout repos from `.pth` `/root/repo` shadowing), but omits `:/workspace/src` for the `14/129` (`10.9%`) `src/`-layout tasks (`psf/requests`, `encode/httpx`). Priority #1 experiment `EXP-01` in [`FUTURE_ROADMAP.md`](FUTURE_ROADMAP.md) upgrades this to `PYTHONPATH=/workspace:/workspace/src`.
+2. **Legacy Path Constant in `submission_10/verify_submission.py`**: Line 13 of `submission_10/verify_submission.py` references `ROOT / "0.2" / "submission.zip"` (now named `ROOT / "0.2(BEST TILL NOW)" / "submission.zip"`). Per the historical source preservation rule, `submission_10/verify_submission.py` is preserved unmodified.
+
+---
+
+## 5. Central Documentation Links
+
+- **[`SUBMISSION_COMPARISON.md`](SUBMISSION_COMPARISON.md)**: Master comparison table, file-level SHA-256 matrix, consecutive pairwise diffs (`1 vs 2` through `9 vs 10`), and statistical score progression analysis.
+- **[`EXPERIMENT_EVOLUTION.md`](EXPERIMENT_EVOLUTION.md)**: Direct answers to all 16 forensic questions, the 4 architectural epochs, and team contribution tracking.
+- **[`BEST_MODEL_ANALYSIS.md`](BEST_MODEL_ANALYSIS.md)**: 14-point deep investigation of our `0.20` Best Score (`0.2(BEST TILL NOW)/submission.zip` and `submission_8/submission.zip`).
+- **[`ROOT_CAUSE_ANALYSIS.md`](ROOT_CAUSE_ANALYSIS.md)**: Quantitative 129-task hazard audit, 14-category issue-level failure breakdown, and forensic post-mortems of Submissions 3, 4, 6, and 9.
+- **[`FUTURE_ROADMAP.md`](FUTURE_ROADMAP.md)**: Controlled single-variable experimental design (`EXP-00` through `EXP-07`) for the next submission.
+- **[`RESEARCH_REFERENCES.md`](RESEARCH_REFERENCES.md)**: External research across 16+ verified public implementations, SWE-bench vs. `swegemma` differences, and Category A/B/C prioritization.
+
+---
+
+## 6. Permanent Documentation Update Policy (Mandatory for All Teammates)
+
+This policy applies permanently to every future submission added by any teammate (`Sanskar Tiwari`, `Mridul Bansal`, `Srujan Satav`, or additional contributors):
+
+1. **Create Dedicated Folder & Preserve Original Artifacts**: Place the new submission in `submission_<N>/` with its untouched `submission.zip` and evaluation screenshot (`Screenshot ... .png`). Never modify or delete any previous `submission_1/`..`submission_<N-1>/` or `0.2(BEST TILL NOW)/`.
+2. **Inspect & Extract**: Inspect `submission_<N>/submission.zip` (size, SHA-256, member permissions, `agent.yaml`, `configs/sampling.yaml`, `eval_config.yaml`, `prompts/system.md`, skills, or adapters).
+3. **Record Submitter, Date, and Score**: Record the exact submitter name, date, and score from the Kaggle screenshot. Never invent authorship; if unavailable, explicitly write `Unknown`.
+4. **Create Mandatory `submission_<N>/README.md`**: Every submission folder must contain its own detailed `README.md` with both Technical and Simple explanations, exact diffs against `submission_<N-1>`, and lessons learned. **No submission may ever exist without its own `README.md`.**
+5. **Update All Central Documentation Files**:
+   - Update [`README.md`](README.md) (Submission table, milestones, and status).
+   - Update [`SUBMISSION_COMPARISON.md`](SUBMISSION_COMPARISON.md) (Master table, pairwise diff `N-1 vs N`, and summary statistics).
+   - Update [`EXPERIMENT_EVOLUTION.md`](EXPERIMENT_EVOLUTION.md) (Chronological narrative and team contribution table).
+   - Update [`BEST_MODEL_ANALYSIS.md`](BEST_MODEL_ANALYSIS.md) (If `submission_<N>` exceeds `0.20`, update the best-model analysis while preserving the previous `0.20` baseline record and explaining why the new solution scored higher).
+   - Update [`ROOT_CAUSE_ANALYSIS.md`](ROOT_CAUSE_ANALYSIS.md) (If new failure modes or regressions are discovered).
+   - Update [`FUTURE_ROADMAP.md`](FUTURE_ROADMAP.md) (Record actual result of the tested `EXP-ID` and design the next controlled experiment).
+   - Update [`RESEARCH_REFERENCES.md`](RESEARCH_REFERENCES.md) (If new external papers or repositories are referenced).
+6. **Formatting Standard**: Maintain strict technical accuracy, verify every conclusion against actual source files, and include **zero emojis** anywhere in the repository documentation.
