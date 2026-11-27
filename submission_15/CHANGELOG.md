@@ -1,0 +1,19 @@
+# Submission 15 release changes
+
+The reference for this changelog is the complete [pre-audit backup](backup_original.zip). Its submission ZIP is 4,230 bytes. The final ZIP is 2,387 bytes. Both versions can be recovered independently.
+
+| File or behavior | Change and reason |
+|---|---|
+| `files/agent.yaml`, `files/configs/sampling.yaml` | Retained the 31B agent, six built-in tools, base sampler and thinking configuration exactly. The historical score spread gives no basis for a sampling or model change. |
+| `files/eval_config.yaml` | Restored 22 → 28 counted tools, 5 → 8 agent minutes, 120 → 180 command seconds and 50 → 80 turns from the baseline. Three scored runs used these limits. The controlled gate test verifies the additional capacity. The time and turn changes restore opportunity and carry a global runtime risk. |
+| Prompt localization and scope | Replaced the fixed first-edit deadline, compulsory rereads and named framework/tutorial variants with a short sequence based on literal search, enclosing symbol, public entry point and issue contract. Specified that a requested API change can alter an existing signature or return value. |
+| Patch generation and recovery | Kept exact anchored edits and new-file support. Split a stale match from a missing-argument failure; capped repeat attempts; required unique-match shell fallback. Added preservation of an existing working change only before a risky correction. |
+| Validation and context | Consolidated repeated import-path instructions, retained the inherited Python path and supplied an explicit pytest node example. Kept direct behavioral verification for missing dependencies, with conditional syntax checking and an explicit unverified outcome. Removed repeated repository-specific restrictions and mandatory reasoning sentence counts. |
+| Finalization | Moved actual hunk, path and nonempty-change inspection before the terminal submit. Included intent-to-add when a new file is necessary; removed the post-submit check and pressure to make a speculative edit. |
+| Agent prompt cost | Standalone prompt shrank from 1,874 to 649 checkpoint-tokenizer IDs. Score effect and total conversation savings remain open. |
+| `make_submission.py`, `kaggle_notebook.ipynb` | Both now use the same ZIP-writing routine with fixed UNIX creator, file modes, filenames, compression and timestamp. A temporary archive is checked before it replaces the destination. Removed prompt-word-count assertions from the build. |
+| `verify_submission.py` | Performs read-only archive validation first, checks unpacked size, exact members and source parity, resolves the two allowed includes, validates frozen settings and prompt identity, then rebuilds with both packaging entry points in temporary directories. Removed invented elapsed-time proof and line/phrase-count tests. Explicit checks run even under `python -O`. |
+| Test files | Added [offline mechanism regressions](test_release_mechanics.py) and a [scripted organizer-harness comparison](test_harness_smoke.py). Both are development tools excluded from the ZIP. The latter also runs a single-factor call-budget probe. |
+| Audit record and preservation | Backed up all ten original files before edits, replaced the candidate README, and added the requested historical, forensic, research, runtime, ablation, validation and release-decision reports. Verified all 69 historical file hashes at the end. |
+
+During independent review, an actual two-test example demonstrated accidental test collection when the example command omitted its node. A coherent empty-prompt rebuild exposed a missing identity check even after source/ZIP parity was fixed. Both were corrected and retested before release. The stopping point was a frozen package with passing integrity and official-compiler checks, a reproducible negative test for each identified release-verification defect, and no additional architecture change with measured resolution benefit.

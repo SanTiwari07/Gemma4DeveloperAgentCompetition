@@ -2,7 +2,10 @@
 
 ## 1. Submission Overview
 
-- **Submission Number**: 12 (Built & Verified After Final Audit, Ready for Evaluation)
+- **Submission Number**: 12 (Evaluated 2026-11-24)
+- **Submitter Name**: Sanskar Tiwari
+- **Evaluation Score**: **`0.15`** (`9 / 58` tasks resolved on the 58-task public leaderboard; $\Delta = -0.05$ / $-3$ tasks vs. Submission 8's `0.20`)
+- **Screenshot Reference**: [`Screenshot 2026-11-24 082028.png`](Screenshot%202026-11-24%20082028.png) (`Succeeded · Sanskar Tiwari · 1d ago · Score: 0.15 · Uploaded files: submission.zip (100 KiB)`)
 - **Foundation**: [`0.2(BEST TILL NOW)/submission.zip`](../0.2%28BEST%20TILL%20NOW%29/submission.zip) / [`submission_8/submission.zip`](../submission_8/submission.zip) (`0.20` LB Best Score, `12/58` tasks)
 - **ZIP Filename**: [`submission.zip`](submission.zip) (`4,193` bytes, SHA-256: `74334c3629dedc3d9ec44ede6ecd5f10460e15b6d15cdef9e46f336db1c7ebe2`)
 - **Source & Tooling Files**:
@@ -63,10 +66,15 @@ Submission 12 retains **100% byte-for-byte parity** with [`submission_8`](../sub
 
 ---
 
-## 5. Verification Performed & Remaining Uncertainties
+## 5. Verification Performed & Post-Evaluation Analysis (`0.15`, `9/58`)
 
-- Executed `python submission_12/verify_submission.py`:
+- **Pre-Submission Local Checks (`python submission_12/verify_submission.py`)**:
   1. Archive, schema, `!include`, 100% YAML parity with `submission_8`, and historical regression checks (Subs 1–11): **Passed**.
   2. Notebook reproducibility check (`kaggle_notebook.ipynb` builds identical `submission.zip` SHA-256 `74334c3629dedc3d9ec44ede6ecd5f10460e15b6d15cdef9e46f336db1c7ebe2`): **Passed**.
   3. Subprocess `PYTHONPATH=/workspace:/workspace/src` precedence test (flat + `src/` layout vs stale shadow path) and `python3 -m py_compile` error-detection test: **Passed**.
-- **Remaining Uncertainties**: Live Kaggle 4x L4 `vLLM` evaluation has not yet run on Submission 12; `vLLM` dynamic-batching variance on $K = 58$ is $\sigma \approx 1.2\text{--}1.5$ tasks, and the hidden private split (~120 tasks) uses unseen repositories.
+- **Live Kaggle Outcome (`0.15`, `9/58` tasks, `100 KiB` output archive)**:
+  - Despite retaining 100% YAML parity and 49/53 identical prompt lines with `submission_8` (`0.20`), `submission_12` scored **`0.15`** (`9/58`, `100 KiB` output vs. `submission_8`'s `89 KiB`), down `-3` tasks (`-0.05`) from `submission_8`.
+  - **Candidate Causes**:
+    1. **Stochastic `vLLM` Variance on $K = 58$**: With $\sigma \approx 1.2\text{--}1.5$ tasks on 4x L4 `vLLM` dynamic batching, a `9/58` vs. `12/58` gap (~$2\sigma$) can arise from run-to-run sampling noise alone if `submission_8`'s `0.20` sat near the upper end of its variance band.
+    2. **Friction from the 4 Modified Prompt Lines (`Lines 25, 27, 30, 34`)**: Line 27's `python3 -c` escape hatch on plugin collection errors may encourage shallow inline checks in place of finding runnable tests, and Line 34's `python3 -m py_compile` step + extra prompt tokens (`+387` B) add Step 4 friction.
+- **Decision / Next Step**: Created [`submission_13/submission.zip`](../submission_13/submission.zip) as an exact copy of [`0.2(BEST TILL NOW)/submission.zip`](../0.2%28BEST%20TILL%20NOW%29/submission.zip) to run an A/A replication check of the `0.20` baseline while keeping `submission_8` (`0.20`) pinned on Kaggle.

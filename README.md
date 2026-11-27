@@ -102,13 +102,33 @@ Google Gemma 4/
 │   ├── kaggle_notebook.ipynb                 # Single-cell Kaggle submission notebook
 │   └── submission.zip                        # Sub 11 archive (sha256=fa8c667b5d99ea19...)
 │
-├── submission_12/                            # Sub 12 (Built & Verified 2026-11-22) -> Ready to Submit
+├── submission_12/                            # Sub 12 (Sanskar Tiwari, 2026-11-22) -> Score: 0.15 (9/58, 100 KiB)
 │   ├── README.md
+│   ├── Screenshot 2026-11-24 082028.png
 │   ├── files/                                # Source YAML & system.md files for Submission 12
 │   ├── make_submission.py                    # Deterministic ZIP builder & notebook sync
 │   ├── verify_submission.py                  # Schema, regression, notebook, PYTHONPATH & py_compile suite
 │   ├── kaggle_notebook.ipynb                 # Single-cell Kaggle submission notebook
 │   └── submission.zip                        # Verified Sub 12 archive (sha256=74334c3629dedc3d...)
+│
+├── submission_13/                            # Sub 13 (Evaluated 2026-11-24) -> Score: 0.13 (8/58, 234 KiB; 0.20 Copy)
+│   ├── README.md
+│   ├── Screenshot 2026-11-27 101911.png
+│   └── submission.zip                        # Exact copy of 0.2(BEST TILL NOW) (sha256=9303f266cb8c258d...)
+│
+├── submission_14/                            # Sub 14 (Evaluated 2026-11-25) -> Score: 0.12 (7/58, 92 KiB; 0.20 Copy)
+│   ├── README.md
+│   ├── Screenshot 2026-11-27 101952.png
+│   └── submission.zip                        # Exact copy of 0.2(BEST TILL NOW) (sha256=9303f266cb8c258d...)
+│
+├── submission_15/                            # Sub 15 (Prepared 2026-11-27) -> Ready to Submit (649-Token Release)
+│   ├── README.md
+│   ├── FINAL_VERDICT.md
+│   ├── files/                                # Source YAML & 3,307 B system.md files for Submission 15
+│   ├── make_submission.py                    # Deterministic ZIP builder & notebook sync
+│   ├── verify_submission.py                  # Compiler, schema & release verifier
+│   ├── kaggle_notebook.ipynb                 # Single-cell Kaggle submission notebook
+│   └── submission.zip                        # Verified Sub 15 archive (sha256=507874ddba937d73...)
 │
 ├── gemma-4-developer-agent/                  # Official competition dataset, harness docs & starter kit
 │   ├── HARNESS_README.md
@@ -146,7 +166,10 @@ All ten submissions correspond directly to the chronological entries on our offi
 | **9** | [`submission_9/README.md`](submission_9/README.md) | Sanskar Tiwari | 2026-11-19 | Sub 8 + 9 bundled OSINT changes: plain-text progress note outside `<think>`, 11-line code block, 1-strike ban on line mismatch, `out: 6144, top_k: 64` (`9,528` B) | `28 calls · 8 min · 180s` | **`0.17`** (`10/58`) | [`Screenshot`](submission_9/Screenshot%202026-11-21%20105957.png) |
 | **10** | [`submission_10/README.md`](submission_10/README.md) | Sanskar Tiwari | 2026-11-20 | **Surgical v10**: Restored Sub 8 (`0.20`) configs + 7 modified lines (`1-strike` missing-param heredoc, caller-site sweep, `openapi_*` & nearby tests, `PYTHONPATH=/workspace`, `git add -N -f`) (`8,154` B) | `28 calls · 8 min · 180s` | **`0.17`** (`10/58`) | [`Screenshot`](submission_10/Screenshot%202026-11-21%20150651.png) |
 | **11** | [`submission_11/README.md`](submission_11/README.md) | Sanskar Tiwari | 2026-11-21 | Sub 8 configs + 6 prompt edits (`sibling methods in the same file/class`, `__getattr__` proxies, `inline_snapshot`/`dirty_equals`, `PYTHONPATH=/workspace:/workspace/src` on Lines 25/30 but omitted on Line 27 `python3 -c`) (`7,692` B) | `28 calls · 8 min · 180s` | **`0.13`** (`8/58`, ~26h) | [`Screenshot`](submission_11/Screenshot%202026-11-22%20223926.png) |
-| **12** | [`submission_12/README.md`](submission_12/README.md) | Sanskar Tiwari | 2026-11-22 | **Verified Sub 8 (`0.20`) Branch**: 100% byte-for-byte parity with Sub 8 (`0.20`) on all 3 YAML files (`agent.yaml`, `sampling.yaml` [`out: 8192`], `eval_config.yaml`) + 49/53 identical prompt lines (purges Sub 11's `sibling methods`, `__getattr__`, hardcoded plugins, and Line 27 `PYTHONPATH` gap; adds consistent `PYTHONPATH=/workspace:/workspace/src` across Lines 25/27/30 + `python3 -m py_compile` gate) (`7,682` B) | `28 calls · 8 min · 180s` | **Ready to Submit** | [`submission_12/submission.zip`](submission_12/submission.zip) |
+| **12** | [`submission_12/README.md`](submission_12/README.md) | Sanskar Tiwari | 2026-11-22 | Sub 8 (`0.20`) 100% YAML parity (`out: 8192`) + 49/53 identical prompt lines; consistent `PYTHONPATH=/workspace:/workspace/src` across Lines 25/27/30 + Line 27 `python3 -c` fallback + `python3 -m py_compile` gate (`7,682` B, `100 KiB` output) | `28 calls · 8 min · 180s` | **`0.15`** (`9/58`) | [`Screenshot`](submission_12/Screenshot%202026-11-24%20082028.png) |
+| **13** | [`submission_13/README.md`](submission_13/README.md) | Sanskar Tiwari | 2026-11-24 | Exact byte-for-byte copy of `0.2(BEST TILL NOW)/submission.zip` (`4,086` B, `234 KiB` output) for `0.20` A/A variance replication | `28 calls · 8 min · 180s` | **`0.13`** (`8/58`) | [`Screenshot`](submission_13/Screenshot%202026-11-27%20101911.png) |
+| **14** | [`submission_14/README.md`](submission_14/README.md) | Sanskar Tiwari | 2026-11-25 | Second exact byte-for-byte copy of `0.2(BEST TILL NOW)/submission.zip` (`4,086` B, `92 KiB` output) | `28 calls · 8 min · 180s` | **`0.12`** (`7/58`) | [`Screenshot`](submission_14/Screenshot%202026-11-27%20101952.png) |
+| **15** | [`submission_15/README.md`](submission_15/README.md) | Sanskar Tiwari | 2026-11-27 | **Optimized Release**: Sub 8 YAML parity (`temp: 0.2, out: 8192, think: 4096, 28c/8m/180s`) + concise 649-token (`3,307` B) `system.md`, `PYTHONPATH="/workspace:/workspace/src:$PYTHONPATH"`, guarded edit fallback, and ADK/pytest smoke checks (`2,387` B ZIP) | `28 calls · 8 min · 180s` | **Ready to Submit** | [`submission_15/submission.zip`](submission_15/submission.zip) |
 
 ---
 
@@ -157,7 +180,8 @@ All ten submissions correspond directly to the chronological entries on our offi
 2. **Milestone 2 — 6-Tool "Budget-Fit" Breakthrough (`Submission 5`, 2026-11-07, Score `0.15`)**: Undeclared the 3 code-graph tools in `agent.yaml` and standardized the `28 calls / 8 min` single-agent configuration, jumping `+0.07` (`+4` tasks) over Submission 4's multi-agent `0.08`.
 3. **Milestone 3 — Batched Exploration & Heredoc Recovery (`Submission 7`, 2026-11-17, Score `0.17`)**: Added `;` command batching, parallel code-path updates, `write_file("/tmp")` protection, and `python3` heredoc fallback to reach `10/58` tasks.
 4. **Milestone 4 — Verified `0.20` Tier-2 Peak (`Submission 8` / `0.2(BEST TILL NOW)`, 2026-11-18, Score `0.20`)**: Added `edit_file` argument order, mandatory 50–100 line read-before-edit, concise 1–4 sentence `<think>` discipline, and `docs_src/` multi-variant synchronization to reach `12/58` tasks (Top ~11% of 5,940 teams, within 2 tasks of the `0.24` global leaderboard ceiling).
-5. **Milestone 5 — Regression Forensics (`0.17` -> `0.13`) & Evidence-Driven Submission 12 (`2026-11-22`)**: Audited why `submission_9` (`0.17`), `submission_10` (`0.17`), and `submission_11` (`0.13`, ~26h, `103 KiB`) all underperformed `submission_8` (`0.20`, `89 KiB`), isolated `submission_11`'s `sibling methods` over-editing, missing-`PYTHONPATH` Line 27 fallback, public-repo overfitting (`__getattr__`, `inline_snapshot`), and 2-strike parser-drop waste, and built [`submission_12`](submission_12/README.md) cleanly on `submission_8` (`0.20`).
+5. **Milestone 5 — Post-`0.20` Forensics & A/A Variance Discovery (`Submissions 9–14`, 2026-11-19 to 2026-11-26)**: Audited why `submission_9` (`0.17`), `submission_10` (`0.17`), `submission_11` (`0.13`), and `submission_12` (`0.15`) dropped, and ran two exact byte-for-byte replications of `0.2(BEST TILL NOW)/submission.zip` (`submission_13`: `0.13` / `8/58` / `234 KiB`; `submission_14`: `0.12` / `7/58` / `92 KiB`), proving `submission_8`'s `8 min / 28 call` configuration carries wide variance and runs tight against the 12-hour Phase 1 edge.
+6. **Milestone 6 — Optimized Release Candidate ([`submission_15`](submission_15/README.md), 2026-11-27)**: Engineered `submission_15/submission.zip` (`2,387` B, `sha256=507874ddba937d73...`) restoring 100% YAML parity with `submission_8` (`28 calls / 8 min / 180s`) alongside a compact 649-token (`3,307` B) `system.md`, `PYTHONPATH="/workspace:/workspace/src:$PYTHONPATH"`, adjusted-anchor + Python replacement fallback, and full audit/smoke reports.
 
 ### Important Technical Discoveries
 1. **Why Undeclaring the 3 Graph Tools in `agent.yaml` Matters**: In `swegemma`, `_extract_declared_tools(agent)` inspects `agent.yaml` before building the initial user prompt. Removing `get_code_neighbors`, `search_similar_code`, and `get_code_subgraph` from `agent.yaml` suppresses Section 6 (`## Code Intelligence Tools`) from the user prompt and eliminates graph tool failures (including the 158 missing `AsyncFunctionDef` nodes in `swegemma` 0.2.7).
@@ -165,8 +189,8 @@ All ten submissions correspond directly to the chronological entries on our offi
 3. **Why `submission_8`'s 2-Strike `edit_file` Rule (`0.20`) Beats 1-Strike Heredoc Bans (`submission_7`, `9`, `10` [`0.17`])**: `swegemma`'s `edit_file` uses `adk-eval-core`'s 3-tier (`exact` / `flexible` whitespace-stripped line match with automatic baseline re-indentation / `regex`) replacement engine. Banning `edit_file` on the first `"mandatory input parameters are missing"` error (`submission_7`, `9`, `10`) forces complex docstrings/backticks into bash `python3` scripts (`s.count(old) == 1`) with zero indentation tolerance, costing `-2` tasks (`0.20 -> 0.17`). Allowing 2 `edit_file` attempts before switching to `python3` and `pathlib.Path` (`submission_8` & `submission_11`) preserves `0.20+` reliability.
 4. **Why Plain-Text Progress Notes Outside `<think>` Fail (`submission_3` & `submission_9`)**: Instructing `gemma-4-31b-it` to write visible plain-text `STATE:` or progress lines outside `<think>` before tool calls causes the model to finish its turn after the plain text without emitting a `<|tool_call>` tag, burning turns and continuation nudges.
 
-### Known Issues Resolved in `submission_12`
-1. **Submission 11 Line 27 `PYTHONPATH` Omission & Over-Editing Defects (Resolved in `submission_12`)**: `submission_11` omitted `PYTHONPATH=/workspace:/workspace/src` on Line 27 (`python3 -c`), encouraged editing `sibling methods in the same file/class` (`103 KiB` output bloat), and hardcoded public-repo plugin names (`inline_snapshot`, `dirty_equals`). [`submission_12`](submission_12/README.md) purges all Sub 9/10/11 regressions, preserves 100% YAML parity (`8192` output tokens) and 49/53 prompt lines with `submission_8` (`0.20`), restores consistent `PYTHONPATH=/workspace:/workspace/src` across Lines 25, 27, and 30, and adds `python3 -m py_compile`.
+### Known Issues & Active Investigation (`submission_13`–`submission_15`)
+1. **A/A Replication Variance & Release Optimization (`submission_13`: `0.13`, `submission_14`: `0.12`)**: Both [`submission_13`](submission_13/README.md) (`8/58`, `234 KiB` output) and [`submission_14`](submission_14/README.md) (`7/58`, `92 KiB` output) were byte-for-byte copies of `0.2(BEST TILL NOW)/submission.zip` (`submission_8`: `0.20`, `12/58`, `89 KiB`) and finished in 24–30h total Kaggle turnaround (queue wait + Phase 1/2). [`submission_15`](submission_15/README.md) preserves `submission_8`'s exact YAML configuration while trimming `prompts/system.md` from `7,295` B to `3,307` B (`649` tokens) and fixing `PYTHONPATH="/workspace:/workspace/src:$PYTHONPATH"` and edit-recovery defects.
 2. **Legacy Path Constant in `submission_10/verify_submission.py`**: Line 13 of `submission_10/verify_submission.py` references `ROOT / "0.2" / "submission.zip"` (now named `ROOT / "0.2(BEST TILL NOW)" / "submission.zip"`). Per the historical source preservation rule, `submission_10/verify_submission.py` is preserved unmodified.
 
 ---

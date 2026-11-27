@@ -1,6 +1,6 @@
 # Chronological Evolution of Our Autonomous Coding Agent (`EXPERIMENT_EVOLUTION.md`)
 
-This document traces the complete engineering evolution of our Gemma 4 Developer Agent across all ten submissions, directly answering the 16 primary forensic questions from Section 4 of the Master Project Prompt and documenting the four architectural epochs of the project.
+This document traces the complete engineering evolution of our Gemma 4 Developer Agent across Submissions 1–15, directly answering the 16 primary forensic questions from Section 4 of the Master Project Prompt and documenting the four architectural epochs of the project.
 
 ---
 
@@ -70,11 +70,13 @@ This document traces the complete engineering evolution of our Gemma 4 Developer
   - **Regressions**: (a) Instructing the model to output a plain-text "Compaction-Safe Progress Note" *outside* `<think>` before every tool call caused text-only turn stops without tool calls (wasting turns/nudges and accelerating compaction); (b) banning `edit_file` on a single `old_string` line mismatch forced bash heredocs on trivial line-range errors; (c) adding an 11-line fenced code block and `get_status` polling rules bloated the prompt by 2.2 KB.
   - **Valuable Improvements Discovered**: Dual-layout `PYTHONPATH=/workspace:/workspace/src`, missing-plugin fallback (`inline_snapshot`, `dirty_equals`), adjacent class convention matching (`openapi_*`), helper-to-caller wiring, and `git add -N -f` for new source files.
 
-### Question 12: What did we implement in Submission 10 and Submission 11?
+### Question 12: What did we implement in Submissions 10, 11, 12, and 13?
 - **Answer**:
   - In [`submission_10`](submission_10/README.md) (submitted by Sanskar Tiwari on 2026-11-20, score **`0.17`** = `10/58`, `114 KiB` output archive), we restored `submission_8`'s YAML configs and 46/53 prompt lines, but retained 4 prompt modifications from `submission_9` across 7 lines (`1-strike` missing-parameter `python3 - <<'PY'` heredoc, `openapi_*` & nearby tests, repo-wide caller-site updates, `PYTHONPATH=/workspace` without `:/workspace/src`, and `git add -N -f`). Because `submission_10` still scored `0.17` and bloated the output patch archive from `89 KiB` (`submission_8`) to `114 KiB`, it isolated those 5 defects as the exact root cause of the `0.20 -> 0.17` regression.
   - In [`submission_11`](submission_11/README.md) (submitted 2026-11-21, scored **`0.13`** = `8/58` after ~26h end-to-end, `103 KiB` output archive), we restored `submission_8`'s YAML configs and 47/53 prompt lines, but introduced `sibling methods in the same file/class` (causing over-editing), omitted `PYTHONPATH=/workspace:/workspace/src` on Line 27's `python3 -c` fallback, overfitted to `inline_snapshot`/`dirty_equals`/`__getattr__` proxies, and reverted to 2-strike retries on parser parameter drops.
-  - In [`submission_12`](submission_12/README.md) (`4,193` B ZIP, `7,682` B prompt, verified on 2026-11-22), we branch cleanly from `submission_8` (`0.20`) with 100% byte-for-byte YAML parity (`max_output_tokens: 8192`), 49/53 byte-for-byte identical prompt lines, consistent `PYTHONPATH=/workspace:/workspace/src` across Lines 25, 27, and 30 (collection-only missing-plugin fallback), and a pre-submit `python3 -m py_compile` gate.
+  - In [`submission_12`](submission_12/README.md) (`4,193` B ZIP, `7,682` B prompt, evaluated 2026-11-24, scored **`0.15`** = `9/58`, `100 KiB` output archive), we branched cleanly from `submission_8` (`0.20`) with 100% byte-for-byte YAML parity (`max_output_tokens: 8192`), 49/53 byte-for-byte identical prompt lines, consistent `PYTHONPATH=/workspace:/workspace/src` across Lines 25, 27, and 30 (collection-only missing-plugin fallback), and a pre-submit `python3 -m py_compile` gate.
+  - In [`submission_13`](submission_13/README.md) (`4,086` B ZIP, evaluated 2026-11-24, scored **`0.13`** = `8/58`, `234 KiB` output) and [`submission_14`](submission_14/README.md) (`4,086` B ZIP, evaluated 2026-11-25, scored **`0.12`** = `7/58`, `92 KiB` output), two exact byte-for-byte replications of [`0.2(BEST TILL NOW)/submission.zip`](0.2%28BEST%20TILL%20NOW%29/submission.zip) both scored below `0.20` with 24–30h total Kaggle turnaround.
+  - In [`submission_15`](submission_15/README.md) (`2,387` B ZIP, `3,307` B / 649-token prompt, prepared 2026-11-27), we kept 100% YAML parity with `submission_8` (`28 calls / 8 min / 180s cmd / 80 turns`) and replaced the bloated prompt with a compact 11-line workflow featuring literal `git grep -n -F -e`, adjusted-anchor + Python edit fallback, `PYTHONPATH="/workspace:/workspace/src:$PYTHONPATH"`, and pre-submit `git diff` review.
 
 ### Question 13: Which submission introduced the most valuable improvement?
 - **Answer**: Two submissions share this distinction:
@@ -98,10 +100,7 @@ This document traces the complete engineering evolution of our Gemma 4 Developer
   5. ** Disciplined Verification & Anytime Patch Insurance**: Enforcing `-k "test_feature" -x -q --tb=short` under a `180s` command timeout and editing by Call `10–12` ensured valid patches were always in `/workspace` before the 8-minute cap.
 
 ### Question 16: What should we implement next to improve our score?
-- **Answer**: Submit [`submission_11/submission.zip`](submission_11/submission.zip) (`EXP-01` in `FUTURE_ROADMAP.md`), which applies four zero-regret upgrades onto `submission_8` (`0.20` Best Score) while eliminating all 5 defects discovered in `submission_9` and `submission_10`:
-  1. **Dual-Layout `PYTHONPATH=/workspace:/workspace/src`**: Unlocks all `14 / 129` (`10.9%`) `src/`-layout tasks (`psf/requests`, `encode/httpx`) missed by `submission_8` and `submission_10`.
-  2. **Single Inline `python3 -c` Fallback When Missing Plugins Block `pytest`**: Unlocks the `21 / 129` (`16.3%`) FastAPI tasks where `inline_snapshot` or `dirty_equals` blocks `pytest` collection.
-  3. **Same-File Sibling Method Synchronization & `__getattr__` Proxies**: Targets the `25` solvable same-file multi-hunk tasks and `12` `__getattr__`/`hasattr` proxy tasks with zero extra search turns.
+- **Answer**: Submit [`submission_15/submission.zip`](submission_15/submission.zip) (`2,387` B ZIP, 100% YAML parity with `submission_8` plus compact 649-token `system.md`, `PYTHONPATH="/workspace:/workspace/src:$PYTHONPATH"`, and guarded edit fallback) while keeping `submission_8` (`0.20`) pinned in one of the two final Kaggle slots.
 
 ---
 
@@ -125,10 +124,14 @@ flowchart LR
         S7 --> S8["Sub 8 (Best): 0.20 (12/58)\n+2-strike edit_file +arg order\n+read-before-edit +docs_src"]
     end
 
-    subgraph Epoch4["Epoch 4: Post-0.20 Forensics & Sub 11 (Subs 9–11)"]
+    subgraph Epoch4["Epoch 4: Post-0.20 Forensics, A/A Checks & Release Optimization (Subs 9–15)"]
         S8 --> S9["Sub 9: 0.17 (10/58)\nRegressed: plain-text outside\n<think> + 1-strike ban"]
         S8 --> S10["Sub 10: 0.17 (10/58)\nRegressed: 1-strike ban + caller\nover-editing (114 KiB)"]
-        S8 --> S11["Sub 11: Ready (Target 0.22–0.24)\nExact Sub 8 base + dual PYTHONPATH\n+ plugin fallback + sibling methods"]
+        S8 --> S11["Sub 11: 0.13 (8/58)\nSibling over-editing (103 KiB)\n+ Line 27 PYTHONPATH gap"]
+        S8 --> S12["Sub 12: 0.15 (9/58)\n4-line PYTHONPATH + py_compile\n(100 KiB output)"]
+        S8 --> S13["Sub 13: 0.13 (8/58)\nExact 0.20 zip copy (234 KiB)"]
+        S8 --> S14["Sub 14: 0.12 (7/58)\nExact 0.20 zip copy (92 KiB)"]
+        S8 --> S15["Sub 15: Ready to Submit\nSub 8 YAML parity + 649-tok prompt\n+ PYTHONPATH + edit fallback"]
     end
 ```
 
@@ -151,4 +154,7 @@ In accordance with Section 14 (`Team contribution tracking`), the table below re
 | **Submission 9** | **Sanskar Tiwari** | 2026-11-19 | **`0.17`** | Tested 9 simultaneous Paper Track additions; identified valuable rules (`PYTHONPATH=/workspace:/workspace/src`, missing-plugin fallback) while exposing the plain-text outside `<think>` regression. |
 | **Submission 10** | **Sanskar Tiwari** | 2026-11-20 | **`0.17`** | Controlled test of 7 modified lines on top of `submission_8`; isolated the 5 prompt defects (`1-strike` missing-param heredoc, caller-sweep over-editing [`114 KiB`], `openapi_*` bias, `PYTHONPATH=/workspace` omitting `src/`, and `git add -N -f`) that caused the `0.20 -> 0.17` regression. |
 | **Submission 11** | **Sanskar Tiwari** | 2026-11-21 | **`0.13`** | Scored `0.13` (`8/58`, ~26h, `103 KiB` output): exposed `sibling methods` over-editing, Line 27 `python3 -c` missing `PYTHONPATH`, public-repo overfitting (`__getattr__`, `inline_snapshot`), and 2-strike parser-drop retry waste. |
-| **Submission 12** | **Sanskar Tiwari** | 2026-11-22 | **Ready to Submit** | Clean `submission_8` (`0.20`) branch (100% YAML parity `8192`, 49/53 prompt lines) + consistent `PYTHONPATH=/workspace:/workspace/src` + `py_compile` gate (`4,193` B ZIP, verified locally). |
+| **Submission 12** | **Sanskar Tiwari** | 2026-11-22 | **`0.15`** | Scored `0.15` (`9/58`, `100 KiB` output): clean `submission_8` (`0.20`) branch (100% YAML parity `8192`, 49/53 prompt lines) + consistent `PYTHONPATH=/workspace:/workspace/src` + Line 27 `python3 -c` fallback + `py_compile` gate (`4,193` B ZIP). |
+| **Submission 13** | **Sanskar Tiwari** | 2026-11-24 | **`0.13`** | Exact `0.20` copy (`4,086` B, `234 KiB` output, >24h turnaround); measured live `0.20` variance and output bloat. |
+| **Submission 14** | **Sanskar Tiwari** | 2026-11-25 | **`0.12`** | Second exact `0.20` copy (`4,086` B, `92 KiB` output, >24h turnaround); confirmed `Sub 8` 3-run mean = `9.0/58` (`0.155`). |
+| **Submission 15** | **Sanskar Tiwari** | 2026-11-27 | **Ready to Submit** | 100% Sub 8 YAML parity (`28c/8m/180s`) + compact 649-token (`3,307` B) `system.md`, `PYTHONPATH="/workspace:/workspace/src:$PYTHONPATH"`, guarded edit fallback, and audit suite (`2,387` B ZIP). |
