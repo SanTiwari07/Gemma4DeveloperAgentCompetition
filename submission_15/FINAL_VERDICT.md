@@ -1,6 +1,6 @@
 # Final verdict — 27 November 2026
 
-**GO for manual submission of the [optimized Submission 15 archive](submission.zip).** Prefer it over the original Submission 15. It passes the organizer’s compiler, restores a tested budget envelope and corrects reproducible defects in import handling and release verification. Its advantage over the 0.20 baseline on real tasks remains unknown.
+**Kaggle recorded 0.13 for the [submitted archive](submission.zip).** The team approved it for submission after local compiler and release checks. [Official score evidence](README.md)
 
 | Decision | Evidence |
 |---|---|

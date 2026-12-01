@@ -1,5 +1,7 @@
 # Google Gemma 4 Developer Agent Competition — Master Research & Forensic Documentation
 
+**Attempt 18 is submitted.** Kaggle lists **S18 V24 Reference Agent – Version 1**, entry **59204681**. The submitted v24 agent passed **3/10 (30%)** in development. The experimental candidate passed **2/10 (20%)**. Attempt 17 scored **0.13** officially, and attempt 8 holds the recorded team best of **0.20** through attempt 17. [Attempt 18 and current score](submission_18/README.md) · [Submitted ZIP](submission_18/submitted/submission.zip)
+
 ## 1. Competition Overview and Project Objective
 
 - **Competition**: [Google - The Gemma 4 Developer Agent Competition](https://www.kaggle.com/competitions/gemma-4-developer-agent/overview) (Hosted by Google DeepMind on Kaggle)
@@ -26,7 +28,7 @@
 Google Gemma 4/
 │
 ├── README.md                                 # Main project entry point, sitemap, and update policy
-├── SUBMISSION_COMPARISON.md                  # Complete 10-submission comparison, diffs & statistics
+├── SUBMISSION_COMPARISON.md                  # Submission comparison through attempt 18, diffs & statistics
 ├── EXPERIMENT_EVOLUTION.md                   # Chronological evolution & answers to 16 forensic questions
 ├── BEST_MODEL_ANALYSIS.md                    # Deep technical dissection of the 0.20 best solution
 ├── ROOT_CAUSE_ANALYSIS.md                    # Issue-level 14-category failure audit & post-mortems
@@ -121,7 +123,7 @@ Google Gemma 4/
 │   ├── Screenshot 2026-11-27 101952.png
 │   └── submission.zip                        # Exact copy of 0.2(BEST TILL NOW) (sha256=9303f266cb8c258d...)
 │
-├── submission_15/                            # Sub 15 (Prepared 2026-11-27) -> Ready to Submit (649-Token Release)
+├── submission_15/                            # Sub 15 (2026-11-27) -> Score 0.13 (649-Token Release)
 │   ├── README.md
 │   ├── FINAL_VERDICT.md
 │   ├── files/                                # Source YAML & 3,307 B system.md files for Submission 15
@@ -129,6 +131,11 @@ Google Gemma 4/
 │   ├── verify_submission.py                  # Compiler, schema & release verifier
 │   ├── kaggle_notebook.ipynb                 # Single-cell Kaggle submission notebook
 │   └── submission.zip                        # Verified Sub 15 archive (sha256=507874ddba937d73...)
+│
+├── submission_16/                            # Exact repeat of attempt 8, scored 0.13
+├── submission_17/                            # 3/10 development issues, scored 0.13
+├── submission_18/                            # Benchmark records and submission receipt
+│   └── submitted/submission.zip              # Exact v24 archive sent to Kaggle
 │
 ├── gemma-4-developer-agent/                  # Official competition dataset, harness docs & starter kit
 │   ├── HARNESS_README.md
@@ -151,9 +158,9 @@ Google Gemma 4/
 
 ## 3. Historical Submission List and Score Progression
 
-All ten submissions correspond directly to the chronological entries on our official Kaggle Submissions page ([`Screenshot 2026-11-21 110233.png`](Screenshot%202026-11-21%20110233.png)):
+The table follows the team's Kaggle entry history. [Kaggle submission history](https://www.kaggle.com/competitions/gemma-4-developer-agent/submissions)
 
-| Sub # | Folder & README Link | Submitter | Date | Architecture & Key Changes | Per-Task Budget | Public LB Score | Screenshot |
+| Sub # | Folder & README Link | Submitter | Date | Architecture & Key Changes | Per-Task Budget | Public LB Score | Evidence |
 |---:|---|---|---|---|---|---:|---|
 | **1** | [`submission_1/README.md`](submission_1/README.md) | Sanskar Tiwari | 2026-10-25 | Single `LlmAgent` (`swe_fix_agent`), **9 tools** (incl. 3 graph tools), `temp: 0.3, out: 12288, think: 4096`, 25-line maintainer prompt (`4,020` B) | `50 calls · 6 min · 120s` | **`0.13`** (`8/58`) | [`Screenshot`](submission_1/Screenshot%202026-11-21%20105333.png) |
 | **2** | [`submission_2/README.md`](submission_2/README.md) | Sanskar Tiwari | 2026-10-27 | Single `LlmAgent`, **9 tools**, slashed `thinking_budget: 768`, `out: 8192`, 19-line "Edit Early" prompt (`2,905` B) with Call-15 edit deadline | `50 calls · 6 min · 120s` | **`0.13`** (`8/58`) | [`Screenshot`](submission_2/Screenshot%202026-11-21%20105431.png) |
@@ -169,7 +176,10 @@ All ten submissions correspond directly to the chronological entries on our offi
 | **12** | [`submission_12/README.md`](submission_12/README.md) | Sanskar Tiwari | 2026-11-22 | Sub 8 (`0.20`) 100% YAML parity (`out: 8192`) + 49/53 identical prompt lines; consistent `PYTHONPATH=/workspace:/workspace/src` across Lines 25/27/30 + Line 27 `python3 -c` fallback + `python3 -m py_compile` gate (`7,682` B, `100 KiB` output) | `28 calls · 8 min · 180s` | **`0.15`** (`9/58`) | [`Screenshot`](submission_12/Screenshot%202026-11-24%20082028.png) |
 | **13** | [`submission_13/README.md`](submission_13/README.md) | Sanskar Tiwari | 2026-11-24 | Exact byte-for-byte copy of `0.2(BEST TILL NOW)/submission.zip` (`4,086` B, `234 KiB` output) for `0.20` A/A variance replication | `28 calls · 8 min · 180s` | **`0.13`** (`8/58`) | [`Screenshot`](submission_13/Screenshot%202026-11-27%20101911.png) |
 | **14** | [`submission_14/README.md`](submission_14/README.md) | Sanskar Tiwari | 2026-11-25 | Second exact byte-for-byte copy of `0.2(BEST TILL NOW)/submission.zip` (`4,086` B, `92 KiB` output) | `28 calls · 8 min · 180s` | **`0.12`** (`7/58`) | [`Screenshot`](submission_14/Screenshot%202026-11-27%20101952.png) |
-| **15** | [`submission_15/README.md`](submission_15/README.md) | Sanskar Tiwari | 2026-11-27 | **Optimized Release**: Sub 8 YAML parity (`temp: 0.2, out: 8192, think: 4096, 28c/8m/180s`) + concise 649-token (`3,307` B) `system.md`, `PYTHONPATH="/workspace:/workspace/src:$PYTHONPATH"`, guarded edit fallback, and ADK/pytest smoke checks (`2,387` B ZIP) | `28 calls · 8 min · 180s` | **Ready to Submit** | [`submission_15/submission.zip`](submission_15/submission.zip) |
+| **15** | [Attempt 15](submission_15/README.md) | Sanskar Tiwari | 2026-11-27 | Compact prompt and guarded edit recovery | 28 calls · 8 min · 180 s | **0.13** | [Score](submission_15/Screenshot%202026-11-29%20193729.png) |
+| **16** | [Attempt 16](submission_16/README.md) | Sanskar Tiwari | 2026-11-28 | Byte-identical repeat of attempt 8 | 28 calls · 8 min · 180 s | **0.13** | [Score](submission_16/Screenshot%202026-11-30%20090257.png) |
+| **17** | [Attempt 17](submission_17/README.md) | Sanskar Tiwari | 2026-11-30 | Shorter time and thinking budgets, 3/10 development passes | 28 calls · 5 min · 90 s | **0.13** | [Score](submission_17/Screenshot%202026-12-01%20163100.png) |
+| **18** | [Attempt 18](submission_18/README.md) | Sanskar Tiwari | 2026-12-01 | Muhammed Idris's v24, 3/10 development passes | 28 calls · 8 min · 240 s | **Pending** | [Receipt 59204681](submission_18/result.json) |
 
 ---
 
@@ -182,6 +192,8 @@ All ten submissions correspond directly to the chronological entries on our offi
 4. **Milestone 4 — Verified `0.20` Tier-2 Peak (`Submission 8` / `0.2(BEST TILL NOW)`, 2026-11-18, Score `0.20`)**: Added `edit_file` argument order, mandatory 50–100 line read-before-edit, concise 1–4 sentence `<think>` discipline, and `docs_src/` multi-variant synchronization to reach `12/58` tasks (Top ~11% of 5,940 teams, within 2 tasks of the `0.24` global leaderboard ceiling).
 5. **Milestone 5 — Post-`0.20` Forensics & A/A Variance Discovery (`Submissions 9–14`, 2026-11-19 to 2026-11-26)**: Audited why `submission_9` (`0.17`), `submission_10` (`0.17`), `submission_11` (`0.13`), and `submission_12` (`0.15`) dropped, and ran two exact byte-for-byte replications of `0.2(BEST TILL NOW)/submission.zip` (`submission_13`: `0.13` / `8/58` / `234 KiB`; `submission_14`: `0.12` / `7/58` / `92 KiB`), proving `submission_8`'s `8 min / 28 call` configuration carries wide variance and runs tight against the 12-hour Phase 1 edge.
 6. **Milestone 6 — Optimized Release Candidate ([`submission_15`](submission_15/README.md), 2026-11-27)**: Engineered `submission_15/submission.zip` (`2,387` B, `sha256=507874ddba937d73...`) restoring 100% YAML parity with `submission_8` (`28 calls / 8 min / 180s`) alongside a compact 649-token (`3,307` B) `system.md`, `PYTHONPATH="/workspace:/workspace/src:$PYTHONPATH"`, adjusted-anchor + Python replacement fallback, and full audit/smoke reports.
+
+7. **Attempt 18, December 1.** The team compared two agents on four Kaggle L4 GPUs and submitted the faster candidate with one additional verified fix. [Benchmark results](submission_18/RESULT.md)
 
 ### Important Technical Discoveries
 1. **Why Undeclaring the 3 Graph Tools in `agent.yaml` Matters**: In `swegemma`, `_extract_declared_tools(agent)` inspects `agent.yaml` before building the initial user prompt. Removing `get_code_neighbors`, `search_similar_code`, and `get_code_subgraph` from `agent.yaml` suppresses Section 6 (`## Code Intelligence Tools`) from the user prompt and eliminates graph tool failures (including the 158 missing `AsyncFunctionDef` nodes in `swegemma` 0.2.7).

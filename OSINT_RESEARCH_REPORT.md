@@ -1,20 +1,24 @@
 # Google Gemma 4 Developer Agent: Open-Source Intelligence & Competitive Engineering Report
 
+## December 1 leaderboard check
+
+The first 20 entries returned by the official leaderboard API all displayed 0.24. Multiple teams therefore share that displayed score. The private leaderboard determines final placement. Muhammed Idris published a v24 run at 0.24. The team submitted that configuration in attempt 18 after a 30% development result. [Public leaderboard](https://www.kaggle.com/competitions/gemma-4-developer-agent/leaderboard) · [Published run records](https://www.kaggle.com/datasets/muhammedidris28/gemma4-agent-runs) · [Attempt 18](submission_18/README.md)
+
 > [!IMPORTANT]
-> **Competition Leaderboard Reality Check (58-Task Public Split & 0.24 Ceiling)**
+> **Historical leaderboard snapshot**
 > Independent cross-team audits of the full Kaggle public leaderboard (3,505 to 5,003 teams across snapshots) prove that the public leaderboard consists of **exactly $K = 58$ tasks**, scored via two-decimal truncation:
 > $$\text{LB Score} = \frac{\lfloor 100 \times k / 58 \rfloor}{100}$$
-> Across the entire competition:
-> - **Global Ceiling (`0.24` = 14/58 tasks)**: Held by only **4 teams** out of 5,000+ (`samson8`/`Yurnero`, `weiyun22021`, `chenshengabc`, and `muhammedidris28`). **Zero teams have scored $\ge 0.25$ on the competition leaderboard.**
+> At the time of the earlier snapshot:
+> - **Highest observed score (`0.24` = 14/58 tasks)**: Held by only **4 teams** out of 5,000+ (`samson8`/`Yurnero`, `weiyun22021`, `chenshengabc`, and `muhammedidris28`). **At that snapshot, zero teams had scored $\ge 0.25$ on the competition leaderboard.**
 > - **Tier 3 (`0.22` = 13/58 tasks)**: Held by 15 teams (Ranks 5–19, including `davis0178` and `flexonafft`).
 > - **Tier 2 (`0.20` = 12/58 tasks)**: Held by 57 teams (Ranks 20–76, including `Karna14314`).
-> - **Tier 1 (`0.15–0.19` = 9/58 to 11/58 tasks)**: Your [submission_5/submission.zip](submission_5/submission.zip) scored **`0.15` (9/58)** and [submission_6/submission.zip](submission_6/submission.zip) scored **`0.17` (10/58)**—just **1 task** below the top-quartile cluster (`0.18` = 11/58), **2 tasks** below Tier 2 (`0.20` = 12/58), and **4 tasks** below the global #1 ceiling (`0.24` = 14/58).
+> - **Tier 1 (`0.15–0.19` = 9/58 to 11/58 tasks)**: Your [submission_5/submission.zip](submission_5/submission.zip) scored **`0.15` (9/58)** and [submission_7/submission.zip](submission_7/submission.zip) scored **`0.17` (10/58)**—just **1 task** below the top-quartile cluster (`0.18` = 11/58), **2 tasks** below Tier 2 (`0.20` = 12/58), and **4 tasks** below the global #1 ceiling (`0.24` = 14/58).
 
 ---
 
 ## 1. Executive Summary: Root-Cause Forensics Across Submissions 5, 6, 7 & Top Public Solutions
 
-By inspecting 52 public GitHub repositories, 121 Kaggle notebooks, 135 competition discussion threads, and the extended red-team evaluation paper ([arXiv:2611.16485v1](https://arxiv.org/html/2611.16485v1)), we traced the exact failure modes holding `submission_5` (`0.15`) and `submission_6` (`0.17`) back, as well as the remaining gaps in `submission_7`:
+By inspecting 52 public GitHub repositories, 121 Kaggle notebooks, 135 competition discussion threads, and the extended red-team evaluation paper ([arXiv:2611.16485v1](https://arxiv.org/html/2611.16485v1)), we traced the exact failure modes holding `submission_5` (`0.15`) and `submission_7` (`0.17`) back:
 
 1. **`edit_file` Tool-Parser Delimiter Corruption & Retry Spirals (~20% of failed tasks)**:
    In vLLM's `Gemma4ToolParser` (`gemma4_tool_parser.py`), tool arguments are delimited by `<|"|>`. When patching Python code containing backticks (`` ` ``) or quotes, `gemma-4-31b-it` frequently emits a backtick instead of `<|"|>` at the end of `new_string`, causing the regex parser to swallow `,old_string:...` into `new_string` and return `"Error: mandatory input parameters are not present: old_string"`. Trace audits across 3,517 runs ([abligail/gemma-feedback-to-fixes-paper](https://github.com/abligail/gemma-feedback-to-fixes-paper), [fatu/gemma4-dev-agent](https://github.com/fatu/gemma4-dev-agent), [M4-on-Github/Gemma4_Dev_Agent_Kaggle](https://github.com/M4-on-Github/Gemma4_Dev_Agent_Kaggle)) show that once one malformed `edit_file` call enters the context, **the model repeats `edit_file` 89.7%–95.6% of the time** (burning up to 19 consecutive calls). Even rules that say *"after 2 failures switch to Python"* (`submission_friend` and `submission_7`) fail on parser rejections because the model treats missing-parameter errors as syntax hiccups and retries `edit_file`. Switching **immediately on the first failure** to a quoted `python3 - <<'PY'` heredoc (`M4-on-Github` `EXP-026`) recovered 3/3 blocked tasks on paired `dev-48`.

@@ -1,5 +1,9 @@
 # Controlled Experimental Roadmap for Future Submissions (`FUTURE_ROADMAP.md`)
 
+## December 1 decision
+
+Attempt 18 compared a new prompt and budget against the published v24 configuration in the competition harness. V24 passed 3/10 versus 2/10 and was submitted as entry 59204681. The next observation is the official score. Any future offline comparison should add unseen, verifiable issues to test whether the result transfers beyond these ten. [Evaluation report](submission_18/RESULT.md) · [Official status](submission_18/result.json)
+
 This document defines our disciplined, research-backed experimental roadmap for exceeding our current **`0.20` (`12/58`)** Public Leaderboard baseline ([`0.2(BEST TILL NOW)/submission.zip`](0.2%28BEST%20TILL%20NOW%29/submission.zip) / [`submission_8/submission.zip`](submission_8/submission.zip)) and advancing toward **`0.24+` (`14+/58`)**, following all requirements of Section 11 of the Master Project Prompt.
 
 ---
@@ -28,7 +32,7 @@ This document defines our disciplined, research-backed experimental roadmap for 
 | **1 (Completed)** | **`EXP-01` ([`submission_11`](submission_11/README.md))** | `PYTHONPATH=/workspace:/workspace/src` + `python3 -c` plugin fallback + `sibling methods` + `__getattr__` | `submission_8` (`0.20`) | `submission_8` YAML parity + 6 modified prompt lines (`7,692` B) | **Scored `0.13` (`8/58`, ~26h, `103 KiB` output) — Exposed `sibling methods` bloat, Line 27 `PYTHONPATH` gap, and public-repo overfitting** |
 | **2 (Completed)** | **`EXP-02` ([`submission_12`](submission_12/README.md))** | Consistent `PYTHONPATH=/workspace:/workspace/src` + collection-only plugin fallback + `py_compile` gate | `submission_8` (`0.20`) | 100% YAML parity (`8192`) + 49/53 prompt lines identical to Sub 8 (`7,682` B) | **Scored `0.15` (`9/58`, `100 KiB` output) — Prompted A/A `0.20` replication ([`submission_13`](submission_13/README.md))** |
 | **2b (Completed)** | **`EXP-02b` ([`submission_13`](submission_13/README.md) & [`submission_14`](submission_14/README.md))** | A/A Baseline Replication | `submission_8` (`0.20`) | Exact copies of `0.2(BEST TILL NOW)/submission.zip` (`4,086` B) | **Scored `0.13` (`8/58`, `234 KiB`) and `0.12` (`7/58`, `92 KiB`) with >24h turnaround** |
-| **3 (Ready)** | **`EXP-03` ([`submission_15`](submission_15/README.md))** | Prompt Compression (`649` tok) + `PYTHONPATH` + Edit Recovery | `submission_8` (`0.20`) | 100% Sub 8 YAML parity + `3,307` B `system.md`, `PYTHONPATH="/workspace:/workspace/src:$PYTHONPATH"`, adjusted-anchor/Python fallback | **Ready to Submit (`submission_15/submission.zip`)** |
+| **3 (Scored)** | **`EXP-03` ([`submission_15`](submission_15/README.md))** | Prompt Compression (`649` tok) + `PYTHONPATH` + Edit Recovery | `submission_8` (`0.20`) | 100% Sub 8 YAML parity + `3,307` B `system.md`, `PYTHONPATH="/workspace:/workspace/src:$PYTHONPATH"`, adjusted-anchor/Python fallback | **0.13 on Kaggle** |
 | **3 (Deferred A/B)** | **`EXP-03`** | Context management (`sampling.yaml`) | `submission_12` | Single-variable test: `max_output_tokens: 8192 -> 6144` | **Deferred pending Sub 12 evaluation** |
 | **4 (Medium)** | **`EXP-04`** | Debugging workflow & budget allocation | `EXP-01` | Test `timeout_seconds: 180 -> 150` and explicit `get_status` `patch_size: 0` reassurance note | **Medium Priority** |
 | **5 (Medium)** | **`EXP-05`** | Diversity sampling for 2nd Final Submission Slot | Best `temp: 0.2` bundle | Single-variable change in `configs/sampling.yaml`: `temperature: 0.4, top_k: 64` (or `temperature: 1.0, top_k: 64` per `v24`) | **Medium Priority (2nd Final Slot)** |

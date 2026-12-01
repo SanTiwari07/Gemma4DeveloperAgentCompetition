@@ -100,7 +100,7 @@ This document traces the complete engineering evolution of our Gemma 4 Developer
   5. ** Disciplined Verification & Anytime Patch Insurance**: Enforcing `-k "test_feature" -x -q --tb=short` under a `180s` command timeout and editing by Call `10–12` ensured valid patches were always in `/workspace` before the 8-minute cap.
 
 ### Question 16: What should we implement next to improve our score?
-- **Answer**: Submit [`submission_15/submission.zip`](submission_15/submission.zip) (`2,387` B ZIP, 100% YAML parity with `submission_8` plus compact 649-token `system.md`, `PYTHONPATH="/workspace:/workspace/src:$PYTHONPATH"`, and guarded edit fallback) while keeping `submission_8` (`0.20`) pinned in one of the two final Kaggle slots.
+- The team submitted attempt 15 on November 27. Its public score was 0.13. Subsequent experiments and the December 1 selection appear below.
 
 ---
 
@@ -131,7 +131,10 @@ flowchart LR
         S8 --> S12["Sub 12: 0.15 (9/58)\n4-line PYTHONPATH + py_compile\n(100 KiB output)"]
         S8 --> S13["Sub 13: 0.13 (8/58)\nExact 0.20 zip copy (234 KiB)"]
         S8 --> S14["Sub 14: 0.12 (7/58)\nExact 0.20 zip copy (92 KiB)"]
-        S8 --> S15["Sub 15: Ready to Submit\nSub 8 YAML parity + 649-tok prompt\n+ PYTHONPATH + edit fallback"]
+        S8 --> S16["Sub 16: 0.13, original ZIP"]
+        S15 --> S17["Sub 17: 0.13, shorter budgets"]
+        S17 --> S18["Sub 18: v24 selected in paired benchmark"]
+        S8 --> S15["Sub 15: 0.13\nSub 8 YAML parity + 649-tok prompt\n+ PYTHONPATH + edit fallback"]
     end
 ```
 
@@ -157,4 +160,7 @@ In accordance with Section 14 (`Team contribution tracking`), the table below re
 | **Submission 12** | **Sanskar Tiwari** | 2026-11-22 | **`0.15`** | Scored `0.15` (`9/58`, `100 KiB` output): clean `submission_8` (`0.20`) branch (100% YAML parity `8192`, 49/53 prompt lines) + consistent `PYTHONPATH=/workspace:/workspace/src` + Line 27 `python3 -c` fallback + `py_compile` gate (`4,193` B ZIP). |
 | **Submission 13** | **Sanskar Tiwari** | 2026-11-24 | **`0.13`** | Exact `0.20` copy (`4,086` B, `234 KiB` output, >24h turnaround); measured live `0.20` variance and output bloat. |
 | **Submission 14** | **Sanskar Tiwari** | 2026-11-25 | **`0.12`** | Second exact `0.20` copy (`4,086` B, `92 KiB` output, >24h turnaround); confirmed `Sub 8` 3-run mean = `9.0/58` (`0.155`). |
-| **Submission 15** | **Sanskar Tiwari** | 2026-11-27 | **Ready to Submit** | 100% Sub 8 YAML parity (`28c/8m/180s`) + compact 649-token (`3,307` B) `system.md`, `PYTHONPATH="/workspace:/workspace/src:$PYTHONPATH"`, guarded edit fallback, and audit suite (`2,387` B ZIP). |
+| **Submission 15** | **Sanskar Tiwari** | 2026-11-27 | **0.13** | 100% Sub 8 YAML parity (`28c/8m/180s`) + compact 649-token (`3,307` B) `system.md`, `PYTHONPATH="/workspace:/workspace/src:$PYTHONPATH"`, guarded edit fallback, and audit suite (`2,387` B ZIP). |
+| **Submission 16** | Sanskar Tiwari | 2026-11-28 | **0.13** | Repeated the attempt 8 archive. |
+| **Submission 17** | Sanskar Tiwari | 2026-11-30 | **0.13** | Benchmarked the shorter five-minute agent on four L4 GPUs. |
+| **Submission 18** | Sanskar Tiwari | 2026-12-01 | **Pending** | Submitted Muhammed Idris's v24 configuration after the paired benchmark. [Decision and results](submission_18/RESULT.md) |

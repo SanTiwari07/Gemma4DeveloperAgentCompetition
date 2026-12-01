@@ -1,10 +1,6 @@
 # Gemma 4 Developer Agent — Submission 15
 
-> **Kaggle upload file:** [submission.zip](submission.zip)
-> In File Explorer, select the ZIP shown as **3 KB**, directly below `RUNTIME_ANALYSIS.md`.
-> `backup_original.zip` is the recovery copy.
-
-**Release decision: GO for manual submission of [submission.zip](submission.zip).** The optimized candidate passes the organizer’s compiler and local patch-mechanics checks. Its hidden resolution rate is unknown. The highest measured team score remains 0.20. [Final verdict](FINAL_VERDICT.md)
+**Official public score 0.13.** Kaggle recorded entry **58983393** on November 27, 2026. The release checks below describe how the ZIP was prepared. [Submitted ZIP](submission.zip) · [Score screenshot](Screenshot%202026-11-29%20193729.png) · [Pre-submission verdict](FINAL_VERDICT.md)
 
 ## What runs on Kaggle
 

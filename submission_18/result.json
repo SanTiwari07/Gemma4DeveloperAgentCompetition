@@ -1,0 +1,24 @@
+{
+  "comparison": {
+    "v24": {
+      "passes": 3,
+      "tasks": 10,
+      "mean_generation_s": 219.58,
+      "patches": 8
+    },
+    "s18": {
+      "passes": 2,
+      "tasks": 10,
+      "mean_generation_s": 246.81,
+      "patches": 7
+    }
+  },
+  "selected": "v24",
+  "kernel": "santiwari07/s18-v24-reference-agent",
+  "version": 1,
+  "sha256": "56f825593cc14e2078bc64f77cbbd156908d0659b1747d9c459b1e8277e43ecb",
+  "status": "SubmissionStatus.PENDING",
+  "receipt": "Submission ref: 59204681\n0 submissions remaining today.",
+  "submission_ref": "59204681",
+  "public_score": ""
+}

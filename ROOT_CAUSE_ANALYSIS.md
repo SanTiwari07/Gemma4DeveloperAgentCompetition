@@ -1,5 +1,9 @@
 # Root Cause Analysis & Issue-Level Performance Investigation (`ROOT_CAUSE_ANALYSIS.md`)
 
+## Evidence from attempts 17 and 18
+
+Three FastAPI verifications in each development run could not collect tests because `inline_snapshot` was missing. The public benchmark counts these as unresolved. On `rich_3518`, the new six-minute candidate timed out with an empty patch, while v24 passed. V24 and attempt 17 passed the same three development issues. Kaggle provides only the aggregate hidden score, so these observations cannot explain individual hidden failures. [Raw results and comparison](submission_18/RESULT.md)
+
 This document presents a rigorous, evidence-based forensic investigation into why ~80% of competition tasks (`46 / 58` on the public split at our `0.20` best score) fail, categorizing all 14 failure modes required by Section 8 of the Master Project Prompt and providing deep post-mortems of every historical regression (`submission_3`, `submission_4`, `submission_6`, and `submission_9`).
 
 ---

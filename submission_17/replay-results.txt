@@ -1,0 +1,21 @@
+submission17-pass-01 compiled
+{"boundary_call_23": "ok", "pytest_unpatched": "failed", "pytest_patched": "passed", "junit_checks": "passed", "label": "submission17-pass-01", "zip_sha": "c0e573d20a1deba16141e7e12429e505332e068bd21701168d8fa0b6e25021f4", "patch_sha": "0344e06ba42a9ac24f63aaf6221504a0c5e9daee6b9ea55d49c49618683b2a9a", "patch_bytes": 172, "charged_calls": 3, "scripted_responses": 5, "elapsed_s": 1.974}
+submission17-pass-02 compiled
+{"boundary_call_23": "ok", "pytest_unpatched": "failed", "pytest_patched": "passed", "junit_checks": "passed", "label": "submission17-pass-02", "zip_sha": "c0e573d20a1deba16141e7e12429e505332e068bd21701168d8fa0b6e25021f4", "patch_sha": "0344e06ba42a9ac24f63aaf6221504a0c5e9daee6b9ea55d49c49618683b2a9a", "patch_bytes": 172, "charged_calls": 3, "scripted_responses": 5, "elapsed_s": 1.413}
+submission17-pass-03 compiled
+{"boundary_call_23": "ok", "pytest_unpatched": "failed", "pytest_patched": "passed", "junit_checks": "passed", "label": "submission17-pass-03", "zip_sha": "c0e573d20a1deba16141e7e12429e505332e068bd21701168d8fa0b6e25021f4", "patch_sha": "0344e06ba42a9ac24f63aaf6221504a0c5e9daee6b9ea55d49c49618683b2a9a", "patch_bytes": 172, "charged_calls": 3, "scripted_responses": 5, "elapsed_s": 1.418}
+submission17-pass-04 compiled
+{"boundary_call_23": "ok", "pytest_unpatched": "failed", "pytest_patched": "passed", "junit_checks": "passed", "label": "submission17-pass-04", "zip_sha": "c0e573d20a1deba16141e7e12429e505332e068bd21701168d8fa0b6e25021f4", "patch_sha": "0344e06ba42a9ac24f63aaf6221504a0c5e9daee6b9ea55d49c49618683b2a9a", "patch_bytes": 172, "charged_calls": 3, "scripted_responses": 5, "elapsed_s": 1.445}
+submission17-pass-05 compiled
+{"boundary_call_23": "ok", "pytest_unpatched": "failed", "pytest_patched": "passed", "junit_checks": "passed", "label": "submission17-pass-05", "zip_sha": "c0e573d20a1deba16141e7e12429e505332e068bd21701168d8fa0b6e25021f4", "patch_sha": "0344e06ba42a9ac24f63aaf6221504a0c5e9daee6b9ea55d49c49618683b2a9a", "patch_bytes": 172, "charged_calls": 3, "scripted_responses": 5, "elapsed_s": 1.41}
+submission17-pass-06 compiled
+{"boundary_call_23": "ok", "pytest_unpatched": "failed", "pytest_patched": "passed", "junit_checks": "passed", "label": "submission17-pass-06", "zip_sha": "c0e573d20a1deba16141e7e12429e505332e068bd21701168d8fa0b6e25021f4", "patch_sha": "0344e06ba42a9ac24f63aaf6221504a0c5e9daee6b9ea55d49c49618683b2a9a", "patch_bytes": 172, "charged_calls": 3, "scripted_responses": 5, "elapsed_s": 1.416}
+submission17-pass-07 compiled
+{"boundary_call_23": "ok", "pytest_unpatched": "failed", "pytest_patched": "passed", "junit_checks": "passed", "label": "submission17-pass-07", "zip_sha": "c0e573d20a1deba16141e7e12429e505332e068bd21701168d8fa0b6e25021f4", "patch_sha": "0344e06ba42a9ac24f63aaf6221504a0c5e9daee6b9ea55d49c49618683b2a9a", "patch_bytes": 172, "charged_calls": 3, "scripted_responses": 5, "elapsed_s": 1.439}
+submission17-pass-08 compiled
+{"boundary_call_23": "ok", "pytest_unpatched": "failed", "pytest_patched": "passed", "junit_checks": "passed", "label": "submission17-pass-08", "zip_sha": "c0e573d20a1deba16141e7e12429e505332e068bd21701168d8fa0b6e25021f4", "patch_sha": "0344e06ba42a9ac24f63aaf6221504a0c5e9daee6b9ea55d49c49618683b2a9a", "patch_bytes": 172, "charged_calls": 3, "scripted_responses": 5, "elapsed_s": 1.396}
+submission17-pass-09 compiled
+{"boundary_call_23": "ok", "pytest_unpatched": "failed", "pytest_patched": "passed", "junit_checks": "passed", "label": "submission17-pass-09", "zip_sha": "c0e573d20a1deba16141e7e12429e505332e068bd21701168d8fa0b6e25021f4", "patch_sha": "0344e06ba42a9ac24f63aaf6221504a0c5e9daee6b9ea55d49c49618683b2a9a", "patch_bytes": 172, "charged_calls": 3, "scripted_responses": 5, "elapsed_s": 1.564}
+submission17-pass-10 compiled
+{"boundary_call_23": "ok", "pytest_unpatched": "failed", "pytest_patched": "passed", "junit_checks": "passed", "label": "submission17-pass-10", "zip_sha": "c0e573d20a1deba16141e7e12429e505332e068bd21701168d8fa0b6e25021f4", "patch_sha": "0344e06ba42a9ac24f63aaf6221504a0c5e9daee6b9ea55d49c49618683b2a9a", "patch_bytes": 172, "charged_calls": 3, "scripted_responses": 5, "elapsed_s": 1.577}
+10/10 release replays passed c0e573d20a1deba16141e7e12429e505332e068bd21701168d8fa0b6e25021f4

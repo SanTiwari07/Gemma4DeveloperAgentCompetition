@@ -1,5 +1,7 @@
 # Deep Technical Investigation of the `0.20` Best-Scoring Solution (`BEST_MODEL_ANALYSIS.md`)
 
+Through attempt 17, attempt 8 holds the highest official team score. Attempts 13, 14 and 16 reused its ZIP and scored 0.13, 0.12 and 0.13. Across the four runs the mean displayed score was 0.145. [Attempt 16 repeat](submission_16/README.md) · [Attempt 18 record](submission_18/README.md)
+
 This document provides the complete technical dissection of our best-performing solution ([`0.2(BEST TILL NOW)/submission.zip`](0.2%28BEST%20TILL%20NOW%29/submission.zip) and [`submission_8/submission.zip`](submission_8/submission.zip), SHA-256: `9303f266cb8c258da5cd1acd1c833e1d97357b1ad765bf6b75c1aa94822821a4`), which achieved a verified **`0.20` Public Leaderboard score (`12 / 58` tasks resolved)** on 2026-11-18, answering all 14 investigation questions required by Section 7 of the Master Project Prompt.
 
 ---

@@ -1,10 +1,10 @@
 # Complete Submission-by-Submission Forensic Comparison (`SUBMISSION_COMPARISON.md`)
 
-This document provides the complete side-by-side architectural, configuration, prompt-level, and evaluation comparison across all submissions (`submission_1` through `submission_15`) and the preserved best-score baseline (`0.2(BEST TILL NOW)`).
+This document provides the complete side-by-side architectural, configuration, prompt-level, and evaluation comparison across all submissions (`submission_1` through `submission_18`) and the preserved best-score baseline (`0.2(BEST TILL NOW)`).
 
 ---
 
-## 1. Master Comparison Table (Submissions 1 to 10)
+## 1. Master Comparison Table (Submissions 1 to 18)
 
 | Submission | Score | Architecture | Major Changes | Improvements | Problems |
 |---|---:|---|---|---|---|
@@ -22,7 +22,10 @@ This document provides the complete side-by-side architectural, configuration, p
 | [`submission_12`](submission_12/README.md) | **`0.15`** (`9/58`, `100 KiB`) | Single `LlmAgent` (`swe_agent`), **6 core tools**, `28 calls / 8 min / 180s`, `temp: 0.2, out: 8192, think: 4096` (`7,682` B prompt, 53 lines) | Branched from `submission_8` (`0.20`): 100% YAML parity (`8192` output tokens) + 49/53 identical prompt lines (consistent `PYTHONPATH=/workspace:/workspace/src` across Lines 25/27/30, collection-only missing-plugin fallback, and `python3 -m py_compile` gate). | Purged all Sub 9/10/11 regressions (`sibling methods`, `__getattr__`, hardcoded plugins, Line 27 `PYTHONPATH` gap, `python3 - <<'PY'`, `git add -N -f`); passed all local archive, notebook-repro, `PYTHONPATH` precedence, and `py_compile` checks. | **Scored `0.15` (`9/58`, `-3` tasks vs. Sub 8, `100 KiB` output)**: likely `vLLM` stochastic variance ($\sigma \approx 1.2\text{--}1.5$ tasks) and/or subtle friction from Line 27's `python3 -c` fallback and Line 34's `py_compile` gate. |
 | [`submission_13`](submission_13/README.md) | **`0.13`** (`8/58`, `234 KiB`) | Single `LlmAgent` (`swe_agent`), **6 core tools**, `28 calls / 8 min / 180s`, `temp: 0.2, out: 8192, think: 4096` (`7,295` B prompt, 53 lines) | Exact byte-for-byte copy of `0.2(BEST TILL NOW)/submission.zip` / `submission_8/submission.zip` (`4,086` B, `sha256=9303f266cb8c258d...`). | Measured live `0.20` baseline repeatability while keeping `submission_8` (`0.20`) pinned as a final selection. | Scored `0.13` (`8/58`, `234 KiB` output, >24h turnaround), proving identical `8m/28c` runs suffer variance and output bloat. |
 | [`submission_14`](submission_14/README.md) | **`0.12`** (`7/58`, `92 KiB`) | Single `LlmAgent` (`swe_agent`), **6 core tools**, `28 calls / 8 min / 180s`, `temp: 0.2, out: 8192, think: 4096` (`7,295` B prompt, 53 lines) | Second exact byte-for-byte copy of `0.2(BEST TILL NOW)/submission.zip` (`4,086` B, `sha256=9303f266cb8c258d...`). | Confirmed across 3 identical draws (`0.20`, `0.13`, `0.12`; mean `9.0/58 = 0.155`) that `submission_8` needs speed + mechanical fixes. | Scored `0.12` (`7/58`, `92 KiB` output, >24h turnaround). |
-| [`submission_15`](submission_15/README.md) | **Ready to Submit** | Single `LlmAgent` (`swe_agent`), **6 core tools**, `28 calls / 8 min / 180s / 80 turns`, `temp: 0.2, out: 8192, think: 4096` (`3,307` B prompt, 11 lines) | 100% Sub 8 YAML parity + compact 649-token `system.md` with adjusted-anchor/Python recovery, `PYTHONPATH="/workspace:/workspace/src:$PYTHONPATH"`, and `git diff` review (`2,387` B ZIP). | Reduces system prompt overhead (`1,751 -> 649` tokens) and fixes import shadowing and edit recovery without Sub 9/10/11 bloat. | Awaiting live Kaggle evaluation. |
+| [`submission_15`](submission_15/README.md) | **0.13** | Single `LlmAgent` (`swe_agent`), **6 core tools**, `28 calls / 8 min / 180s / 80 turns`, `temp: 0.2, out: 8192, think: 4096` (`3,307` B prompt, 11 lines) | 100% Sub 8 YAML parity + compact 649-token `system.md` with adjusted-anchor/Python recovery, `PYTHONPATH="/workspace:/workspace/src:$PYTHONPATH"`, and `git diff` review (`2,387` B ZIP). | Reduces system prompt overhead (`1,751 -> 649` tokens) and fixes import shadowing and edit recovery without Sub 9/10/11 bloat. | Kaggle entry 58983393 scored 0.13. |
+| [Attempt 16](submission_16/README.md) | **0.13** | Attempt 8 agent | Reinstated original 7,295-byte prompt | Fourth score for identical archive | Scores ranged from 0.12 to 0.20 |
+| [Attempt 17](submission_17/README.md) | **0.13** | Single agent, six tools | 5 min, 90 s per command, 2,048 thinking tokens | 3/10 development passes | One empty patch and three blocked verifications |
+| [Attempt 18](submission_18/README.md) | **Pending** | Published v24 agent, six tools | Temperature 1.0, top-k 64, edit by call 12 | 3/10 development passes versus 2/10 for the alternative | One ten-task sample across two repositories |
 
 ---
 
@@ -46,6 +49,9 @@ This document provides the complete side-by-side architectural, configuration, p
 | **`submission_13`** | 4,086 B | `9303f266cb8c258d` | `0o100644` | `6ad913b0` (6 tools) | `0.2 / 8192 / 4096 / —` | `28 / 8m / 180s / 80` | 7,295 B (53 lines) |
 | **`submission_14`** | 4,086 B | `9303f266cb8c258d` | `0o100644` | `6ad913b0` (6 tools) | `0.2 / 8192 / 4096 / —` | `28 / 8m / 180s / 80` | 7,295 B (53 lines) |
 | **`submission_15`** | 2,387 B | `507874ddba937d73` | `0o100644` | `6ad913b0` (6 tools) | `0.2 / 8192 / 4096 / —` | `28 / 8m / 180s / 80` | 3,307 B (11 lines) |
+| **`submission_16`** | 4,086 B | `9303f266cb8c258d` | `0o100644` | `6ad913b0` | `0.2 / 8192 / 4096 / —` | `28 / 8m / 180s / 80` | 7,295 B (53 lines) |
+| **`submission_17`** | 2,387 B | `c0e573d20a1deba1` | `0o100644` | `6ad913b0` | `0.2 / 8192 / 2048 / —` | `28 / 5m / 90s / 80` | 3,307 B (11 lines) |
+| **`submission_18/submitted`** | 2,404 B | `56f825593cc14e20` | `0o100644` | `6ad913b0` | `1.0 / 8192 / 4096 / 64` | `28 / 8m / 240s / 80` | 3,240 B (37 lines) |
 
 > **Identity Confirmation**: `submission_8/submission.zip` and `0.2(BEST TILL NOW)/submission.zip` have the exact same file size (`4,086` bytes) and SHA-256 digest (`9303f266cb8c258da5cd1acd1c833e1d97357b1ad765bf6b75c1aa94822821a4`). Every member inside both archives is 100% byte-for-byte identical.
 
@@ -188,6 +194,10 @@ This document provides the complete side-by-side architectural, configuration, p
 
 ---
 
+### Attempt 17 to attempt 18
+
+Both submitted configurations used the same model and six tools. V24 changed the prompt and sampling together, doubled the thinking allowance, and increased the time budget. It passed the same three development issues as attempt 17 and averaged 20 seconds longer. Against the new alternative tested on December 1, v24 passed one more issue and averaged 27 seconds less. These runs cannot isolate the effect of temperature, prompt or time budget. [Configuration changes](submission_18/README.md) · [Paired results](submission_18/RESULT.md)
+
 ## 4. Score Progression and Statistical Analysis (Section 9)
 
 ### 4.1. Score Progression Table
@@ -208,13 +218,16 @@ This document provides the complete side-by-side architectural, configuration, p
 | **Submission 12** | Sanskar Tiwari | 2026-11-22 | **`0.15`** | `9 / 58` (`15.52%`) | `+0.02` vs Sub 11 (`-0.05` vs Sub 8) | `+15.4%` vs Sub 11 | 100% Sub 8 YAML parity (`8192`) + 49/53 prompt lines + consistent `PYTHONPATH=/workspace:/workspace/src` + `py_compile` gate (`100 KiB` output). |
 | **Submission 13** | Sanskar Tiwari | 2026-11-24 | **`0.13`** | `8 / 58` (`13.79%`) | `-0.02` vs Sub 12 (`-0.07` vs Sub 8) | `-13.3%` vs Sub 12 | Exact `0.20` zip copy (`234 KiB` output, >24h turnaround); proved `0.20` draw variance and `8m/28c` fragility. |
 | **Submission 14** | Sanskar Tiwari | 2026-11-25 | **`0.12`** | `7 / 58` (`12.07%`) | `-0.01` vs Sub 13 (`-0.08` vs Sub 8) | `-7.7%` vs Sub 13 | Second exact `0.20` zip copy (`92 KiB` output, >24h turnaround); 3-run `Sub 8` mean = `9.0/58` (`0.155`). |
-| **Submission 15** | Sanskar Tiwari | 2026-11-27 | **Ready** | Pending Eval | Pending Eval | — | 100% Sub 8 YAML parity (`28c/8m/180s`) + 649-token (`3,307` B) `system.md`, `PYTHONPATH="/workspace:/workspace/src:$PYTHONPATH"`, guarded edit fallback (`2,387` B ZIP). |
+| **Submission 15** | Sanskar Tiwari | 2026-11-27 | **0.13** | 8 / 58 (inferred) | +0.01 | +8.3% | 100% Sub 8 YAML parity (`28c/8m/180s`) + 649-token (`3,307` B) `system.md`, `PYTHONPATH="/workspace:/workspace/src:$PYTHONPATH"`, guarded edit fallback (`2,387` B ZIP). |
+| **Submission 16** | Sanskar Tiwari | 2026-11-28 | **0.13** | 8 / 58 (inferred) | 0.00 | 0% | Repeat of attempt 8 |
+| **Submission 17** | Sanskar Tiwari | 2026-11-30 | **0.13** | 8 / 58 (inferred) | 0.00 | 0% | Scored after a 30% development result |
+| **Submission 18** | Sanskar Tiwari | 2026-12-01 | **Pending** | — | — | — | [Receipt 59204681](submission_18/result.json) |
 
-### 4.2. Summary Statistics Across All Scored Submissions ($N = 13$ Numeric Scores)
+### 4.2. Summary Statistics Across All Scored Submissions ($N = 16$ Numeric Scores through Attempt 17)
 
 - **Highest Score**: **`0.20`** (`12 / 58` tasks, **Submission 8** / `0.2(BEST TILL NOW)`)
 - **Lowest Score**: **`0.08`** (`5 / 58` tasks, **Submission 4** — Multi-Agent `SequentialAgent` + `ParallelAgent`) *(or `Kaggle Error` on Submission 6)*
-- **Average Score (Mean across 13 scored runs)**: **`0.1423`** (`8.538 / 58` tasks)
+- **Average Score (Mean across 16 scored runs)**: **`0.1400`**
 - **Median Score**: **`0.1300`** (`8 / 58` tasks)
 - **Largest Single-Step Improvement**: **`+0.07`** (`+87.5%`, $+4$ tasks, from Submission 4 [`0.08`] to Submission 5 [`0.15`]); **Largest Improvement Over Previous High-Water Mark**: **`+0.03`** (`+17.6%`, $+2$ tasks, from Submission 7 [`0.17`] to Submission 8 [`0.20`])
 - **Largest Single-Step Numerical Regression**: **`-0.04`** (`-33.3%`, $-2$ tasks, from Submission 3 [`0.12`] to Submission 4 [`0.08`]), plus Submission 6's `Kaggle Error` timeout and Submission 9's **`-0.03`** (`-15.0%`, $-2$ tasks, from `0.20` to `0.17`)
@@ -225,11 +238,10 @@ This document provides the complete side-by-side architectural, configuration, p
 
 ```mermaid
 xychart-beta
-    title "Public Leaderboard Score Progression Across Submissions 1 to 9 (58-Task Split)"
-    x-axis ["Sub 1", "Sub 2", "Sub 3", "Sub 4", "Sub 5", "Sub 6 (Err)", "Sub 7", "Sub 8 (Best)", "Sub 9"]
-    y-axis "Public LB Score (Resolution Rate)" 0.00 --> 0.25
-    bar [0.13, 0.13, 0.12, 0.08, 0.15, 0.00, 0.17, 0.20, 0.17]
-    line [0.13, 0.13, 0.12, 0.08, 0.15, 0.00, 0.17, 0.20, 0.17]
+    title "Official numeric scores through attempt 17"
+    x-axis ["1", "2", "3", "4", "5", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17"]
+    y-axis "Public score" 0.00 --> 0.25
+    bar [0.13, 0.13, 0.12, 0.08, 0.15, 0.17, 0.20, 0.17, 0.17, 0.13, 0.15, 0.13, 0.12, 0.13, 0.13, 0.13]
 ```
 
 ### 4.4. Accounting for Evaluation Variance and Stochasticity

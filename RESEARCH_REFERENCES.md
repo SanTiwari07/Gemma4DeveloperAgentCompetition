@@ -1,5 +1,11 @@
 # External Research & Open-Source Solutions Reference (`RESEARCH_REFERENCES.md`)
 
+## Sources used for attempt 18
+
+Muhammed Idris published the exact v24 configuration and a machine-readable leaderboard record showing 0.24 for that version. It is the source for the submitted ZIP. [Gemma 4 Agent Runs](https://www.kaggle.com/datasets/muhammedidris28/gemma4-agent-runs)
+
+Hugging Face trained LoRA adapters inside the target agent harness for Qwen3.8-27B. Attempt 18 adopted the evaluation approach and ran the two Gemma candidates without adapters. The measured development results were 30% and 20%. [Harness adapters at scale](https://huggingface.co/blog/harness-adapters-at-scale) · [Attempt 18 evidence](submission_18/RESULT.md)
+
 This document synthesizes our external technical research across **195+ GitHub repositories, 130+ Kaggle notebooks, 135+ Kaggle competition discussions, Paper Track empirical studies, and foundational SWE-bench literature**, structured according to Section 10 of the Master Project Prompt.
 
 ---
