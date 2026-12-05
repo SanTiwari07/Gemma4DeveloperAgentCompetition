@@ -17,8 +17,9 @@
   "kernel": "santiwari07/s18-v24-reference-agent",
   "version": 1,
   "sha256": "56f825593cc14e2078bc64f77cbbd156908d0659b1747d9c459b1e8277e43ecb",
-  "status": "SubmissionStatus.PENDING",
+  "status": "SubmissionStatus.COMPLETE",
   "receipt": "Submission ref: 59204681\n0 submissions remaining today.",
   "submission_ref": "59204681",
-  "public_score": ""
+  "public_score": "0.13",
+  "private_score": "0.13"
 }

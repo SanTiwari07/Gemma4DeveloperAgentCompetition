@@ -1,6 +1,6 @@
 # Submission 18
 
-Sanskar Tiwari submitted **S18 V24 Reference Agent – Version 1** on December 1, 2026 at 5:28 p.m. IST. Kaggle accepted `submission.zip` as entry **59204681**. The screenshot shows the notebook running. Its public score was pending at that check. [Submission receipt and latest status](result.json) · [Kaggle screenshot](kaggle-running.png)
+Sanskar Tiwari submitted **S18 V24 Reference Agent – Version 1** on December 1, 2026 at 5:28 p.m. IST. Kaggle accepted `submission.zip` as entry **59204681**. The screenshot shows the notebook running. Kaggle subsequently scored the upload 0.13 on both boards. [Submission receipt and latest status](result.json) · [Kaggle screenshot](kaggle-running.png)
 
 **The submitted agent passed 3 of 10 development issues (30%).** The alternative built for this attempt passed 2 of 10 (20%). V24 finished 27 seconds faster per issue on average. Attempt 17 also passed 3/10 and scored 0.13 officially. This sample does not support a reliable probability of reaching 0.24.
 
