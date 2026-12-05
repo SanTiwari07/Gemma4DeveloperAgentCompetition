@@ -3,7 +3,7 @@
 Stdlib only, so it runs locally, in a CPU Kaggle notebook, or on the training box.
 
 What it does:
-  1. Reads the v3 bundle (prompt, sampling, budgets) from ../submission_3/make_submission.py.
+  1. Reads the v3 bundle (prompt, sampling, budgets) from ../submissions/submission_3/submission.zip.
   2. Inspects adapters/<name>: adapter_config.json + adapter_model.safetensors.
      - rank <= 128 (vLLM max_lora_rank), no DoRA, no modules_to_save, peft_type LORA;
      - every tensor is a lora_A/lora_B pair on a language-model decoder layer;

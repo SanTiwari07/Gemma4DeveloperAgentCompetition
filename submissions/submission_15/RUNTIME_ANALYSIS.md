@@ -38,13 +38,13 @@ Kaggle allows 12 hours to generate patches across all tasks, including sandbox s
 | Official patch validation | Fresh sandbox applying diff and verifier tests after generation | No per-patch timings or result breakdown |
 | Infrastructure/publication | Worker startup, service interruption, restarts, teardown or score publication | No scheduler or publication telemetry |
 
-No component durations can be recovered by subtracting a guessed queue delay. Within the loop, tool and inference costs form part of the elapsed agent time. Adding them to the full loop time would double count. [Harness guide, sections 4–7](../gemma-4-developer-agent/HARNESS_README.md)
+No component durations can be recovered by subtracting a guessed queue delay. Within the loop, tool and inference costs form part of the elapsed agent time. Adding them to the full loop time would double count. [Harness guide, sections 4–7](../../gemma-4-developer-agent/HARNESS_README.md)
 
 ## Budget and bottleneck decisions
 
 For a serial scenario with 120 tasks, an average of **6 minutes per task including setup** would consume 12 hours. At the original S15 five-minute agent cap, five minutes on each of 120 tasks would use ten hours of agent time and leave two hours for all other counted work. At 129 tasks the corresponding figures are 10h45m and 1h15m. These are illustrations, conditional on task count and accounting. The old “1.5h setup” assumption was unmeasured. For the final eight-minute ceiling at 120 tasks, using the full allowance on every task would consume 16 hours before setup. Early finishes are necessary under that scenario. Neither budget guarantees completion.
 
-The final entry restores S8's available 8 minutes, 28 tool calls, 180-second individual command cap and 80 turns. The turn limit is the harness control closest to a model-call limit. Transient model retries and context management can introduce additional requests. A YAML cap for total tokens or a separate allocation pool across tasks is absent from the supplied guide. The final prompt varies actual work by task, directs easy cases to finish promptly and reserves a focused check for harder cases. This is a prompt instruction. Its adherence and effect on resolution remain unmeasured. [Harness budget definitions](../gemma-4-developer-agent/HARNESS_README.md) · [Final prompt](files/prompts/system.md)
+The final entry restores S8's available 8 minutes, 28 tool calls, 180-second individual command cap and 80 turns. The turn limit is the harness control closest to a model-call limit. Transient model retries and context management can introduce additional requests. A YAML cap for total tokens or a separate allocation pool across tasks is absent from the supplied guide. The final prompt varies actual work by task, directs easy cases to finish promptly and reserves a focused check for harder cases. This is a prompt instruction. Its adherence and effect on resolution remain unmeasured. [Harness budget definitions](../../gemma-4-developer-agent/HARNESS_README.md) · [Final prompt](files/prompts/system.md)
 
 | Possible cause of longer execution | What the archives show | Final decision |
 |---|---|---|

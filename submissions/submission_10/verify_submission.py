@@ -10,8 +10,8 @@ import torch
 ROOT = Path(__file__).resolve().parent.parent
 SUB9_DIR = Path(__file__).resolve().parent
 SUB9_ZIP = SUB9_DIR / "submission.zip"
-SUB7_ZIP = ROOT / "0.2" / "submission.zip"
-TASKS_PATH = ROOT / "gemma-4-developer-agent" / "tasks.jsonl"
+SUB7_ZIP = ROOT / "0.2(BEST TILL NOW)" / "submission.zip"
+TASKS_PATH = ROOT.parent / "gemma-4-developer-agent" / "tasks.jsonl"
 
 
 def sync_notebook():
@@ -212,7 +212,7 @@ def compare_submissions():
     sub_dirs = [
         ("submission_5 (0.15 LB)", ROOT / "submission_5" / "submission.zip"),
         ("submission_6 (0.17 LB)", ROOT / "submission_6" / "submission.zip"),
-        ("0.2 / sub_7  (0.20 LB)", ROOT / "0.2" / "submission.zip"),
+        ("0.2 / sub_7  (0.20 LB)", ROOT / "0.2(BEST TILL NOW)" / "submission.zip"),
         ("submission_8 (0.17 LB)", ROOT / "submission_8" / "submission.zip"),
         ("submission_9 (Target 0.22+)", SUB9_ZIP),
     ]

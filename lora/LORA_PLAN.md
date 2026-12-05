@@ -2,7 +2,7 @@
 
 Written 2026-11-06; updated the same day with fatu/gemma4-dev-agent `RESULTS.md`. Final
 submission deadline is 2026-12-02 (26 days, 1 submission a day, 14–33 h scoring queue).
-The plan assumes the v3 prompt bundle (`submission_3/make_submission.py`) stays the base: same
+The plan assumes the v3 prompt bundle (`submissions/submission_3/submission.zip`) stays the base: same
 prompt, same tools, same budgets.
 
 Scorer stack: vLLM 0.19.1, swegemma 0.2.11, adk-submission 0.2.13 (wheelhouse). Use the

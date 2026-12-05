@@ -108,7 +108,7 @@
 
 ## 5. Technical Limitations Still Present in Submission 8 (Opportunities for `0.22–0.24+`)
 
-See [`../BEST_MODEL_ANALYSIS.md`](../BEST_MODEL_ANALYSIS.md) for the complete deep-dive. The four remaining gaps in `submission_8` (`0.20` LB) are:
+See [`../BEST_MODEL_ANALYSIS.md`](../../docs/BEST_MODEL_ANALYSIS.md) for the complete deep-dive. The four remaining gaps in `submission_8` (`0.20` LB) are:
 1. **Retries `edit_file` Once After a `"mandatory input parameters"` Parser Drop**: Because Line 19 says `"After at most 2 failed edit_file calls"`, the model still wastes 1 retry turn after a backtick parser drop before switching to `python3`.
 2. **No `PYTHONPATH=/workspace:/workspace/src` Prefix**: Vulnerable to `.pth` `/root/repo` shadowing on flat repos and `site-packages` shadowing on the `14 / 129` (`10.9%`) `src/`-layout repos (`requests`, `httpx`).
 3. **No Pre-Submit `git add -N -f` Gate for New Source Files**: On the `11 / 129` (`8.5%`) tasks requiring a new source file, `.gitignore` rules can cause `submit_patch`'s `git add -N .` to ignore the new file unless staged with `-f`.

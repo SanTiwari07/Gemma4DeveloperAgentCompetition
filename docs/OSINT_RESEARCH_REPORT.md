@@ -2,7 +2,7 @@
 
 ## December 1 leaderboard check
 
-The first 20 entries returned by the official leaderboard API all displayed 0.24. Multiple teams therefore share that displayed score. The private leaderboard determines final placement. Muhammed Idris published a v24 run at 0.24. The team submitted that configuration in attempt 18 after a 30% development result. [Public leaderboard](https://www.kaggle.com/competitions/gemma-4-developer-agent/leaderboard) · [Published run records](https://www.kaggle.com/datasets/muhammedidris28/gemma4-agent-runs) · [Attempt 18](submission_18/README.md)
+The first 20 entries returned by the official leaderboard API all displayed 0.24. Multiple teams therefore share that displayed score. The private leaderboard determines final placement. Muhammed Idris published a v24 run at 0.24. The team submitted that configuration in attempt 18 after a 30% development result. [Public leaderboard](https://www.kaggle.com/competitions/gemma-4-developer-agent/leaderboard) · [Published run records](https://www.kaggle.com/datasets/muhammedidris28/gemma4-agent-runs) · [Attempt 18](../submissions/submission_18/README.md)
 
 > [!IMPORTANT]
 > **Historical leaderboard snapshot**
@@ -12,7 +12,7 @@ The first 20 entries returned by the official leaderboard API all displayed 0.24
 > - **Highest observed score (`0.24` = 14/58 tasks)**: Held by only **4 teams** out of 5,000+ (`samson8`/`Yurnero`, `weiyun22021`, `chenshengabc`, and `muhammedidris28`). **At that snapshot, zero teams had scored $\ge 0.25$ on the competition leaderboard.**
 > - **Tier 3 (`0.22` = 13/58 tasks)**: Held by 15 teams (Ranks 5–19, including `davis0178` and `flexonafft`).
 > - **Tier 2 (`0.20` = 12/58 tasks)**: Held by 57 teams (Ranks 20–76, including `Karna14314`).
-> - **Tier 1 (`0.15–0.19` = 9/58 to 11/58 tasks)**: Your [submission_5/submission.zip](submission_5/submission.zip) scored **`0.15` (9/58)** and [submission_7/submission.zip](submission_7/submission.zip) scored **`0.17` (10/58)**—just **1 task** below the top-quartile cluster (`0.18` = 11/58), **2 tasks** below Tier 2 (`0.20` = 12/58), and **4 tasks** below the global #1 ceiling (`0.24` = 14/58).
+> - **Tier 1 (`0.15–0.19` = 9/58 to 11/58 tasks)**: Your [submission_5/submission.zip](../submissions/submission_5/submission.zip) scored **`0.15` (9/58)** and [submission_7/submission.zip](../submissions/submission_7/submission.zip) scored **`0.17` (10/58)**—just **1 task** below the top-quartile cluster (`0.18` = 11/58), **2 tasks** below Tier 2 (`0.20` = 12/58), and **4 tasks** below the global #1 ceiling (`0.24` = 14/58).
 
 ---
 

@@ -13,8 +13,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SUB11_DIR = Path(__file__).resolve().parent
 SUB11_ZIP = SUB11_DIR / "submission.zip"
 BEST_ZIP = ROOT / "0.2(BEST TILL NOW)" / "submission.zip"
-TASKS_PATH = ROOT / "gemma-4-developer-agent" / "tasks.jsonl"
-EMB_DIR = ROOT / "gemma-4-developer-agent" / "embeddings"
+TASKS_PATH = ROOT.parent / "gemma-4-developer-agent" / "tasks.jsonl"
+EMB_DIR = ROOT.parent / "gemma-4-developer-agent" / "embeddings"
 
 
 def sync_notebook():

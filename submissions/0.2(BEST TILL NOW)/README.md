@@ -129,5 +129,5 @@ Aim to understand, resolve, and submit the fix in the minimum number of tool cal
 ## 4. Detailed Technical Analysis Reference
 
 For the exhaustive 14-point architectural analysis of why this solution achieved `0.20` (`12/58`), its remaining bottlenecks, and which upgrades can safely be merged without risking regression, see:
-- [`../BEST_MODEL_ANALYSIS.md`](../BEST_MODEL_ANALYSIS.md)
+- [`../BEST_MODEL_ANALYSIS.md`](../../docs/BEST_MODEL_ANALYSIS.md)
 - [`../submission_8/README.md`](../submission_8/README.md)

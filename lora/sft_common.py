@@ -1,7 +1,6 @@
 """Shared helpers for the LoRA pipeline (stdlib only, Python 3.10+).
 
-- load_v3(): reads SYSTEM_PROMPT and FILES from ../submission_3/make_submission.py
-  without running it (that file builds a zip at import time).
+- load_v3(): reads the preserved attempt 3 archive or a supplied Python bundle.
 - TOOL_SCHEMAS: OpenAI-style function schemas for the 9 harness tools, written
   from the signatures in HARNESS_README.md section 6. They are an
   approximation: ADK builds the real ones from the tool docstrings. Capture the
@@ -17,11 +16,12 @@ from __future__ import annotations
 import ast
 import json
 import re
+import zipfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 PROJECT_ROOT = HERE.parent
-V3_PATH = PROJECT_ROOT / "submission_3" / "make_submission.py"
+V3_PATH = PROJECT_ROOT / "submissions" / "submission_3" / "submission.zip"
 COMPETITION_DIR = PROJECT_ROOT / "gemma-4-developer-agent"
 TASKS_PATH = COMPETITION_DIR / "tasks.jsonl"
 SAMPLE_ADAPTER = COMPETITION_DIR / "sample_submission" / "adapters" / "main_lora"
@@ -48,7 +48,12 @@ def served_system_prompt(v3: dict) -> str:
 
 
 def load_v3(path: Path = V3_PATH) -> dict:
-    """Return {"SYSTEM_PROMPT": str, "FILES": dict} from submission_3/make_submission.py."""
+    """Load the prompt and text assets from the archive or a legacy Python bundle."""
+    if path.suffix == ".zip":
+        with zipfile.ZipFile(path) as archive:
+            files = {name: archive.read(name).decode("utf-8") for name in archive.namelist()}
+        return {"SYSTEM_PROMPT": files["prompts/system.md"], "FILES": files}
+
     tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
     wanted = {"SYSTEM_PROMPT", "FILES"}
     body = [
