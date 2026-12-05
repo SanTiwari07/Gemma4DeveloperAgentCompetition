@@ -26,13 +26,13 @@ The numbers follow Kaggle's upload timestamps, oldest first. Each linked README 
 | [10](submissions/submission_10/README.md) | 2026-11-20 | 0.17 | 0.12 | Selected · revised edit fallback |
 | [11](submissions/submission_11/README.md) | 2026-11-21 | 0.13 | 0.10 | Sibling-method and dependency checks |
 | [12](submissions/submission_12/README.md) | 2026-11-22 | 0.15 | 0.17 | Consistent Python import paths |
-| [13](submissions/submission_13/README.md) | 2026-11-24 | 0.13 | 0.12 | Repeat of submission 8 |
-| [14](submissions/submission_14/README.md) | 2026-11-25 | 0.12 | 0.17 | Repeat of submission 8 |
+| [13](submissions/submission_13/README.md) | 2026-11-24 | 0.13 | 0.12 | First check of how much the baseline score varied |
+| [14](submissions/submission_14/README.md) | 2026-11-25 | 0.12 | 0.17 | Matched the baseline's best private score |
 | [15](submissions/submission_15/README.md) | 2026-11-27 | 0.13 | 0.10 | Compact prompt |
-| [16](submissions/submission_16/README.md) | 2026-11-28 | 0.13 | 0.13 | Repeat of submission 8 |
+| [16](submissions/submission_16/README.md) | 2026-11-28 | 0.13 | 0.13 | Restored the longer prompt after the compact-prompt trial |
 | [17](submissions/submission_17/README.md) | 2026-11-30 | 0.13 | 0.12 | Five-minute agent |
 | [18](submissions/submission_18/README.md) | 2026-12-01 | 0.13 | 0.13 | V24 reference agent |
-| [19](submissions/submission_19/README.md) | 2026-12-02 | 0.13 | 0.15 | Late repeat of submission 8 |
+| [19](submissions/submission_19/README.md) | 2026-12-02 | 0.13 | 0.15 | Post-deadline baseline check |
 
 Submissions 8, 13, 14, 16 and 19 used identical ZIPs. Across those five uploads the public score ranged from 0.12 to 0.20. The final late upload earned 0.13 public and 0.15 private. Kaggle selected submissions 8 and 10 for final scoring.
 
