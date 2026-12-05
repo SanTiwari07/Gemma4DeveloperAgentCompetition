@@ -1,6 +1,6 @@
 # Complete Submission-by-Submission Forensic Comparison (`SUBMISSION_COMPARISON.md`)
 
-This document provides the complete side-by-side architectural, configuration, prompt-level, and evaluation comparison across all submissions (`submission_1` through `submission_18`) and the preserved best-score baseline (`0.2(BEST TILL NOW)`).
+This document provides the complete side-by-side architectural, configuration, prompt-level, and evaluation comparison across all submissions (`submission_1` through `submission_19`) and the preserved best-score baseline (`0.2(BEST TILL NOW)`).
 
 ---
 
@@ -13,9 +13,9 @@ This document provides the complete side-by-side architectural, configuration, p
 | [`submission_3`](../submissions/submission_3/README.md) | **`0.12`** (`7/58`) | Single `LlmAgent` (`falsify_clock_agent`), **9 tools**, `28 calls / 5 min / 120s / 60 turns`, `temp: 0.2, out: 6144, think: 2048` | Rewrote prompt (`5,160` B) into 6-stage ceremony (`A. Contract -> B. Locate -> C. Reproduce -> D. Fix -> E. Verify -> F. Finalize`); set `temp: 0.2` and `28` calls. | Introduced `temperature: 0.2`, `max_tool_calls: 28`, backtick warning in `old_string`, and 2-failure Python script fallback for `edit_file`. | `write_file("/tmp/contract.txt")` and `write_file("/tmp/repro.py")` stripped `/` and wrote into `/workspace/tmp/`; `5 min` clock starved tasks; plain-text `STATE:` lines caused turn stops. |
 | [`submission_4`](../submissions/submission_4/README.md) | **`0.08`** (`5/58`) | Multi-Agent: `SequentialAgent` -> `ParallelAgent` (`scout_locate` + `scout_spec`) -> `fixer` `LlmAgent`, `30 calls / 7 min / 240s` | Split workflow across 2 parallel read-only scouts (`2 tools, out: 4096, think: 2048`) and 1 fixer (`9 tools, out: 8192, think: 4096`); standardized `0o100644` ZIP mode. | Authored 5 major prompt rules inside `fixer.md`/`scout_locate.md`: `;` batching, backtick/missing-param heredoc fallback, parallel paths, and `pytest.ini` protection. | Shared 30-call / 7-min budget was cannibalized by the 2 scouts (6–8 calls, ~3.5 min) before `fixer` started; shared history triggered early compaction; `fixer` still had to re-read files. |
 | [`submission_5`](../submissions/submission_5/README.md) | **`0.15`** (`9/58`) | Single `LlmAgent` (`swe_agent`), **6 core tools** (3 graph tools removed), `28 calls / 8 min / 240s / 80 turns`, `temp: 0.2, out: 8192, think: 4096` | Abandoned multi-agent; removed `get_code_neighbors`, `search_similar_code`, and `get_code_subgraph` from `agent.yaml`; raised time cap to `8 min`; added Call-12 edit deadline (`4,531` B prompt). | **Major breakthrough (`+0.07` over Sub 4, `+0.02` over Sub 1/2)**: removing graph tools suppressed harness `Code Intelligence Tools` prompt block and eliminated graph tool failures. | Started from clean `sample_submission` prompt and omitted `submission_4`'s `;` batching, backtick/heredoc fallback, `write_file("/tmp")` warning, and parallel-path rules. |
-| [`submission_6`](../submissions/submission_6/README.md) | **`Kaggle Error`** (>12h) | Single `LlmAgent` (`swe_agent`), **6 core tools**, `28 calls / 8 min / 240s`, `0o600` ZIP mode (`6,803` B prompt) | Added `edit_file` argument order (`filepath, old_string, new_string`), 2-failure fallback, **2-stage pytest (Stage 2 full-file pytest without `-k`)**, and `git status --short && git diff`. | Introduced `CRITICAL edit_file Argument Order` (`filepath, old_string, new_string`), `Prefer edit_file over write_file`, and `8–10` / `10th–12th` call pacing. | **Exceeded 12-hour total budget (`Kaggle Error`)**: Stage 2 full-file `pytest` without `-k` ran slow/broken tests on every task; `git diff` dumped 5,000 chars; `0o600` ZIP permissions; no `;` batching. |
+| [`submission_6`](../submissions/submission_6/README.md) | **`Kaggle Error`** (cause unspecified) | Single `LlmAgent` (`swe_agent`), **6 core tools**, `28 calls / 8 min / 240s`, `0o600` ZIP mode (`6,803` B prompt) | Added `edit_file` argument order (`filepath, old_string, new_string`), 2-failure fallback, **2-stage pytest (Stage 2 full-file pytest without `-k`)**, and `git status --short && git diff`. | Introduced `CRITICAL edit_file Argument Order` (`filepath, old_string, new_string`), `Prefer edit_file over write_file`, and `8–10` / `10th–12th` call pacing. | **Possible runtime and packaging issues**: Stage 2 full-file `pytest` without `-k` ran slow/broken tests on every task; `git diff` dumped 5,000 chars; `0o600` ZIP permissions; no `;` batching. |
 | [`submission_7`](../submissions/submission_7/README.md) | **`0.17`** (`10/58`) | Single `LlmAgent` (`swe_agent`), **6 core tools**, `28 calls / 8 min / 240s`, `0o100644` ZIP mode (`6,410` B prompt) | Branched directly from `submission_5` (`0.15`) + transplanted `submission_4`'s `;` batching, PR-title grep, parallel paths, heredoc fallback, `write_file("/tmp")` warning, and `git status --short`. | **Verified `+0.02` gain (`0.15 -> 0.17`)** and full recovery from `Kaggle Error`; proved `;` command batching and `/tmp` `write_file` protection work cleanly on LB. | Omitted `submission_6`'s `edit_file` argument order rule, read-before-edit requirement, concise `<think>` rule, and multi-variant `docs_src/` synchronization. |
-| [`submission_8`](../submissions/submission_8/README.md) ([`0.2(BEST TILL NOW)`](../submissions/0.2%28BEST%20TILL%20NOW%29/README.md)) | **`0.20`** (`12/58`) | Single `LlmAgent` (`swe_agent`), **6 core tools**, `28 calls / 8 min / 180s`, `0o100644` ZIP mode (`7,295` B prompt, 53 lines) | Lowered `timeout_seconds: 240 -> 180`; added concise 1–4 sentence `<think>` rule, `edit_file` arg order, mandatory 50–100 line read-before-edit, 2-strike fallback, `docs_src/` multi-variant rule, and `-k` filter. | **BEST SCORE (`0.20` = `12/58`, Top ~11%)**: `+0.03` (`+2` tasks) over Sub 7 (`0.17`) and `+0.05` (`+3` tasks) over Sub 5 (`0.15`). | Still retries `edit_file` once after a `"mandatory input parameters"` parser drop; lacks `PYTHONPATH=/workspace:/workspace/src`, missing-plugin fallback, and `git add -N -f` new-file gate. |
+| [`submission_8`](../submissions/submission_8/README.md) ([`0.2(BEST TILL NOW)`](../submissions/0.2%28BEST%20TILL%20NOW%29/README.md)) | **`0.20`** (`12/58`) | Single `LlmAgent` (`swe_agent`), **6 core tools**, `28 calls / 8 min / 180s`, `0o100644` ZIP mode (`7,295` B prompt, 53 lines) | Lowered `timeout_seconds: 240 -> 180`; added concise 1–4 sentence `<think>` rule, `edit_file` arg order, mandatory 50–100 line read-before-edit, 2-strike fallback, `docs_src/` multi-variant rule, and `-k` filter. | **BEST SCORE (`0.20` = `12/58`, public rank 722/7,142)**: `+0.03` (`+2` tasks) over Sub 7 (`0.17`) and `+0.05` (`+3` tasks) over Sub 5 (`0.15`). | Still retries `edit_file` once after a `"mandatory input parameters"` parser drop; lacks `PYTHONPATH=/workspace:/workspace/src`, missing-plugin fallback, and `git add -N -f` new-file gate. |
 | [`submission_9`](../submissions/submission_9/README.md) | **`0.17`** (`10/58`) | Single `LlmAgent` (`swe_agent`), **6 core tools**, `28 calls / 8 min / 180s`, `temp: 0.2, top_k: 64, out: 6144, think: 4096` (`9,528` B prompt, 65 lines) | Bundled 9 changes at once: plain-text progress note outside `<think>`, 11-line fenced code block, unconditional 1-strike ban on `edit_file` mismatch, `get_status` rules, `out: 6144`, `PYTHONPATH=/workspace:/workspace/src`, and `git add -N -f`. | Introduced dual-layout `PYTHONPATH=/workspace:/workspace/src`, adjacent convention matching (`openapi_*`), helper-to-caller wiring, missing-plugin fallback, and `git add -N -f`. | **Regressed `-0.03` (`-2` tasks, `0.20 -> 0.17`)**: plain-text note outside `<think>` induced text-only turn stops/nudges and accelerated compaction; 1-strike mismatch ban forced heredocs on minor line errors; 9.5 KB prompt bloat. |
 | [`submission_10`](../submissions/submission_10/README.md) | **`0.17`** (`10/58`) | Single `LlmAgent` (`swe_agent`), **6 core tools**, `28 calls / 8 min / 180s`, `temp: 0.2, out: 8192, think: 4096` (`8,154` B prompt, 53 lines) | Reverted `submission_9`'s config changes and plain-text outside `<think>` rule, but retained 4 modifications from `submission_9` across 7 lines (`+859` B). | Isolated the exact 7 lines responsible for the `0.20 -> 0.17` regression across `submission_9` and `submission_10`. | **Regressed `-0.03` (`-2` tasks, `0.20 -> 0.17`, `114 KiB` output)**: 1-strike `edit_file` ban on missing params + `python3 - <<'PY'`, caller-sweep over-editing (`89 -> 114 KiB`), `PYTHONPATH=/workspace` (missed `src/`), and `git add -N -f`. |
 | [`submission_11`](../submissions/submission_11/README.md) | **`0.13`** (`8/58`, ~26h) | Single `LlmAgent` (`swe_agent`), **6 core tools**, `28 calls / 8 min / 180s`, `temp: 0.2, out: 8192, think: 4096` (`7,692` B prompt, 53 lines) | Sub 8 (`0.20`) configs + 6 prompt edits: `PYTHONPATH=/workspace:/workspace/src`, `inline_snapshot`/`dirty_equals` + `python3 -c` fallback, `sibling methods in the same file/class`, and `__getattr__` proxies. | Eliminated `submission_9`/`10`'s `python3 - <<'PY'`, `git add -N -f`, and plain-text outside `<think>`. | **Regressed `-0.07` (`-4` tasks, `0.20 -> 0.13`, `103 KiB` output, ~26h)**: `sibling methods` inflated patch output (`103` vs `89 KiB`); Line 27 `python3 -c` omitted `PYTHONPATH`; overfitted public-repo heuristics (`__getattr__`, `inline_snapshot`); retained 2-strike parser-drop retry. |
@@ -25,7 +25,8 @@ This document provides the complete side-by-side architectural, configuration, p
 | [`submission_15`](../submissions/submission_15/README.md) | **0.13** | Single `LlmAgent` (`swe_agent`), **6 core tools**, `28 calls / 8 min / 180s / 80 turns`, `temp: 0.2, out: 8192, think: 4096` (`3,307` B prompt, 11 lines) | 100% Sub 8 YAML parity + compact 649-token `system.md` with adjusted-anchor/Python recovery, `PYTHONPATH="/workspace:/workspace/src:$PYTHONPATH"`, and `git diff` review (`2,387` B ZIP). | Reduces system prompt overhead (`1,751 -> 649` tokens) and fixes import shadowing and edit recovery without Sub 9/10/11 bloat. | Kaggle entry 58983393 scored 0.13. |
 | [Attempt 16](../submissions/submission_16/README.md) | **0.13** | Attempt 8 agent | Reinstated original 7,295-byte prompt | Fourth score for identical archive | Scores ranged from 0.12 to 0.20 |
 | [Attempt 17](../submissions/submission_17/README.md) | **0.13** | Single agent, six tools | 5 min, 90 s per command, 2,048 thinking tokens | 3/10 development passes | One empty patch and three blocked verifications |
-| [Attempt 18](../submissions/submission_18/README.md) | **Pending** | Published v24 agent, six tools | Temperature 1.0, top-k 64, edit by call 12 | 3/10 development passes versus 2/10 for the alternative | One ten-task sample across two repositories |
+| [Attempt 18](../submissions/submission_18/README.md) | **0.13** | Published v24 agent, six tools | Temperature 1.0, top-k 64, edit by call 12 | 3/10 development passes versus 2/10 for the alternative | One ten-task sample across two repositories |
+| [Attempt 19](../submissions/submission_19/README.md) | **0.13** | Submission 8 baseline | Same ZIP as attempts 8, 13, 14 and 16 | 0.15 private | Late upload |
 
 ---
 
@@ -52,6 +53,7 @@ This document provides the complete side-by-side architectural, configuration, p
 | **`submission_16`** | 4,086 B | `9303f266cb8c258d` | `0o100644` | `6ad913b0` | `0.2 / 8192 / 4096 / —` | `28 / 8m / 180s / 80` | 7,295 B (53 lines) |
 | **`submission_17`** | 2,387 B | `c0e573d20a1deba1` | `0o100644` | `6ad913b0` | `0.2 / 8192 / 2048 / —` | `28 / 5m / 90s / 80` | 3,307 B (11 lines) |
 | **`submission_18/submitted`** | 2,404 B | `56f825593cc14e20` | `0o100644` | `6ad913b0` | `1.0 / 8192 / 4096 / 64` | `28 / 8m / 240s / 80` | 3,240 B (37 lines) |
+| **`submission_19`** | 4,086 B | `9303f266cb8c258d` | `0o100644` | `6ad913b0` (6 tools) | `0.2 / 8192 / 4096 / —` | `28 / 8m / 180s / 80` | 7,295 B (53 lines) |
 
 > **Identity Confirmation**: `submission_8/submission.zip` and `0.2(BEST TILL NOW)/submission.zip` have the exact same file size (`4,086` bytes) and SHA-256 digest (`9303f266cb8c258da5cd1acd1c833e1d97357b1ad765bf6b75c1aa94822821a4`). Every member inside both archives is 100% byte-for-byte identical.
 
@@ -127,7 +129,7 @@ This document provides the complete side-by-side architectural, configuration, p
 5. **What changed in agent architecture?**: None.
 6. **What changed in repository understanding?**: Added parallel code-path check (`git grep -n`), but no `;` command batching.
 7. **What was the expected benefit?**: Catching regressions via Stage 2 full-file pytest and improving `edit_file` reliability.
-8. **What was the actual evaluation result?**: **`Kaggle Error`** (exceeded 12-hour evaluation wall-clock budget / system error).
+8. **What was the actual evaluation result?**: **`Kaggle Error`** (system error, cause unspecified).
 9. **What improved?**: Formulated the `CRITICAL edit_file Argument Order` (`filepath, old_string, new_string`) rule and `8–10` / `10th–12th` call pacing (later rescued in `submission_8`).
 10. **What regressed?**: Stage 2 full-file `pytest` without `-k`, `git diff` dumps, unbatched searches, misleading `/tmp/repro.py` rule without `write_file` warning, and `0o600` ZIP mode caused a fatal `Kaggle Error`.
 11. **What did we learn?**: Never run a full test file without `-k`, never dump `git diff` into context before `submit_patch`, and always verify `0o100644` ZIP permissions.
@@ -141,7 +143,7 @@ This document provides the complete side-by-side architectural, configuration, p
 4. **Which tools or subagents were introduced or removed?**: None (6 core tools).
 5. **What changed in agent architecture?**: None.
 6. **What changed in repository understanding?**: Added `;` command batching (`| head -20`), `60–120` line `read_file` windows, and PR-title keyword grep fallback.
-7. **What was the expected benefit?**: Recovering from `submission_6`'s 12-hour timeout while capturing the localization and edit-recovery gains from `submission_4`'s `fixer.md`.
+7. **What was the expected benefit?**: Recovering from `submission_6`'s system error while capturing the localization and edit-recovery gains from `submission_4`'s `fixer.md`.
 8. **What was the actual evaluation result?**: **`0.17`** (`10 / 58` tasks, $\Delta = +0.02$ / $+1$ task over `submission_5`'s `0.15`).
 9. **What improved?**: Reached `0.17` (`10/58`) with comfortable 12-hour wall-clock margin; eliminated `/workspace/tmp/` scratch file pollution via the explicit `write_file` warning.
 10. **What regressed?**: None relative to `submission_5` (`+0.02`), though it had not yet incorporated `submission_6`'s `edit_file` argument order rule or `submission_8`'s read-before-edit and `docs_src/` multi-variant rules.
@@ -198,6 +200,10 @@ This document provides the complete side-by-side architectural, configuration, p
 
 Both submitted configurations used the same model and six tools. V24 changed the prompt and sampling together, doubled the thinking allowance, and increased the time budget. It passed the same three development issues as attempt 17 and averaged 20 seconds longer. Against the new alternative tested on December 1, v24 passed one more issue and averaged 27 seconds less. These runs cannot isolate the effect of temperature, prompt or time budget. [Configuration changes](../submissions/submission_18/README.md) · [Paired results](../submissions/submission_18/RESULT.md)
 
+### Attempt 18 to attempt 19
+
+The late upload restored the exact submission 8 archive, including its original prompt, 0.2 temperature and 180-second command timeout. Its public score matched attempt 18 at 0.13. Its private score was 0.15. [Archive comparison](../submissions/submission_19/README.md)
+
 ## 4. Score Progression and Statistical Analysis (Section 9)
 
 ### 4.1. Score Progression Table
@@ -209,7 +215,7 @@ Both submitted configurations used the same model and six tools. V24 changed the
 | **Submission 3** | Mridul Bansal | 2026-11-05 | **`0.12`** | `7 / 58` (`12.07%`) | `-0.01` (`-1` task) | `-7.7%` | `write_file("/tmp/...")` wrote to `/workspace/tmp/`; `5 min` cap too tight. |
 | **Submission 4** | Sanskar Tiwari | 2026-11-06 | **`0.08`** | `5 / 58` (`8.62%`) | `-0.04` (`-2` tasks) | `-33.3%` | **Largest regression**: Multi-agent scouts cannibalized shared budget. |
 | **Submission 5** | Mridul Bansal | 2026-11-07 | **`0.15`** | `9 / 58` (`15.52%`) | **`+0.07`** (`+4` tasks) | **`+87.5%`** | **Largest improvement**: Single agent + removed 3 graph tools + `8m / 28c`. |
-| **Submission 6** | Srujan Satav | 2026-11-09 | **`Kaggle Error`** | N/A (>12h timeout) | N/A | N/A | Stage 2 full-file `pytest` (no `-k`) + `git diff` + `0o600` mode timed out >12h. |
+| **Submission 6** | Srujan Satav | 2026-11-09 | **`Kaggle Error`** | N/A | N/A | N/A | Stage 2 full-file `pytest` (no `-k`) + `git diff` + `0o600` mode were flagged during review. |
 | **Submission 7** | Sanskar Tiwari | 2026-11-17 | **`0.17`** | `10 / 58` (`17.24%`) | `+0.02` vs Sub 5 (`+1` task) | `+13.3%` vs Sub 5 | Added `;` batching, parallel paths, 1-strike heredoc, `/tmp` `write_file` warning. |
 | **Submission 8** | Sanskar Tiwari | 2026-11-18 | **`0.20`** | `12 / 58` (`20.69%`) | **`+0.03`** (`+2` tasks) | **`+17.6%`** | **Highest Score (`0.20`, `89 KiB`)**: 2-strike `edit_file` + arg order + read-before-edit + concise `<think>` + `docs_src` variants. |
 | **Submission 9** | Sanskar Tiwari | 2026-11-19 | **`0.17`** | `10 / 58` (`17.24%`) | `-0.03` (`-2` tasks) | `-15.0%` | Plain-text outside `<think>` bug + 1-strike ban + 9.5 KB prompt bloat (`98 KiB`). |
@@ -221,16 +227,17 @@ Both submitted configurations used the same model and six tools. V24 changed the
 | **Submission 15** | Sanskar Tiwari | 2026-11-27 | **0.13** | 8 / 58 (inferred) | +0.01 | +8.3% | 100% Sub 8 YAML parity (`28c/8m/180s`) + 649-token (`3,307` B) `system.md`, `PYTHONPATH="/workspace:/workspace/src:$PYTHONPATH"`, guarded edit fallback (`2,387` B ZIP). |
 | **Submission 16** | Sanskar Tiwari | 2026-11-28 | **0.13** | 8 / 58 (inferred) | 0.00 | 0% | Repeat of attempt 8 |
 | **Submission 17** | Sanskar Tiwari | 2026-11-30 | **0.13** | 8 / 58 (inferred) | 0.00 | 0% | Scored after a 30% development result |
-| **Submission 18** | Sanskar Tiwari | 2026-12-01 | **Pending** | — | — | — | [Receipt 59204681](../submissions/submission_18/result.json) |
+| **Submission 18** | Sanskar Tiwari | 2026-12-01 | **0.13** | — | — | — | [Receipt 59204681](../submissions/submission_18/result.json) |
+| **Submission 19** | Sanskar Tiwari | 2026-12-02 | **0.13** | — | 0.00 | 0% | Late repeat of submission 8, 0.15 private |
 
-### 4.2. Summary Statistics Across All Scored Submissions ($N = 16$ Numeric Scores through Attempt 17)
+### 4.2. Public score statistics across 18 scored uploads, including the late run
 
 - **Highest Score**: **`0.20`** (`12 / 58` tasks, **Submission 8** / `0.2(BEST TILL NOW)`)
 - **Lowest Score**: **`0.08`** (`5 / 58` tasks, **Submission 4** — Multi-Agent `SequentialAgent` + `ParallelAgent`) *(or `Kaggle Error` on Submission 6)*
-- **Average Score (Mean across 16 scored runs)**: **`0.1400`**
+- **Average Score (Mean across 18 scored runs)**: **`0.1389`**
 - **Median Score**: **`0.1300`** (`8 / 58` tasks)
 - **Largest Single-Step Improvement**: **`+0.07`** (`+87.5%`, $+4$ tasks, from Submission 4 [`0.08`] to Submission 5 [`0.15`]); **Largest Improvement Over Previous High-Water Mark**: **`+0.03`** (`+17.6%`, $+2$ tasks, from Submission 7 [`0.17`] to Submission 8 [`0.20`])
-- **Largest Single-Step Numerical Regression**: **`-0.04`** (`-33.3%`, $-2$ tasks, from Submission 3 [`0.12`] to Submission 4 [`0.08`]), plus Submission 6's `Kaggle Error` timeout and Submission 9's **`-0.03`** (`-15.0%`, $-2$ tasks, from `0.20` to `0.17`)
+- **Largest Single-Step Numerical Regression**: **`-0.04`** (`-33.3%`, $-2$ tasks, from Submission 3 [`0.12`] to Submission 4 [`0.08`]), plus Submission 6's system error and Submission 9's **`-0.03`** (`-15.0%`, $-2$ tasks, from `0.20` to `0.17`)
 - **Overall Progression (Submission 1 to Submission 8)**: **`0.13` -> `0.20` (`+0.07` absolute / `+53.8%` relative improvement, increasing resolved tasks from `8/58` to `12/58`)**
 - **Best-Performing Architecture**: Single `LlmAgent` (`gemma-4-31b-it-qat-w4a16-ct`), 6 core tools (`run_command`, `read_file`, `edit_file`, `write_file`, `get_status`, `submit_patch`), `28 tool calls / 8 minutes / 180s command timeout / 80 turns`, `temperature: 0.2, top_p: 0.95, max_output_tokens: 8192, thinking_budget: 4096`.
 
@@ -238,10 +245,10 @@ Both submitted configurations used the same model and six tools. V24 changed the
 
 ```mermaid
 xychart-beta
-    title "Official numeric scores through attempt 17"
-    x-axis ["1", "2", "3", "4", "5", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17"]
+    title "Public scores across 18 scored uploads"
+    x-axis ["1", "2", "3", "4", "5", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19"]
     y-axis "Public score" 0.00 --> 0.25
-    bar [0.13, 0.13, 0.12, 0.08, 0.15, 0.17, 0.20, 0.17, 0.17, 0.13, 0.15, 0.13, 0.12, 0.13, 0.13, 0.13]
+    bar [0.13, 0.13, 0.12, 0.08, 0.15, 0.17, 0.20, 0.17, 0.17, 0.13, 0.15, 0.13, 0.12, 0.13, 0.13, 0.13, 0.13, 0.13]
 ```
 
 ### 4.4. Accounting for Evaluation Variance and Stochasticity

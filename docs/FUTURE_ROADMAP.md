@@ -2,7 +2,7 @@
 
 ## December 1 decision
 
-Attempt 18 compared a new prompt and budget against the published v24 configuration in the competition harness. V24 passed 3/10 versus 2/10 and was submitted as entry 59204681. The next observation is the official score. Any future offline comparison should add unseen, verifiable issues to test whether the result transfers beyond these ten. [Evaluation report](../submissions/submission_18/RESULT.md) · [Official status](../submissions/submission_18/result.json)
+Attempt 18 compared a new prompt and budget against the published v24 configuration in the competition harness. V24 passed 3/10 versus 2/10 and was submitted as entry 59204681. It scored 0.13 on both boards. Any future offline comparison should add unseen, verifiable issues to test whether the result transfers beyond these ten. [Evaluation report](../submissions/submission_18/RESULT.md) · [Official status](../submissions/submission_18/result.json)
 
 This document defines our disciplined, research-backed experimental roadmap for exceeding our current **`0.20` (`12/58`)** Public Leaderboard baseline ([`0.2(BEST TILL NOW)/submission.zip`](../submissions/0.2%28BEST%20TILL%20NOW%29/submission.zip) / [`submission_8/submission.zip`](../submissions/submission_8/submission.zip)) and advancing toward **`0.24+` (`14+/58`)**, following all requirements of Section 11 of the Master Project Prompt.
 

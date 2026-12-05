@@ -1,5 +1,7 @@
 # Best Score Baseline Archive (`0.2(BEST TILL NOW)`)
 
+This is an alias of [submission 8](../submission_8/README.md). It scored 0.20 public and 0.17 private, earning team Chanakya final rank 921 of 7,142.
+
 ## 1. Overview and Baseline Preservation Notice
 
 - **Folder Name**: `0.2(BEST TILL NOW)`
