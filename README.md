@@ -1,10 +1,18 @@
-# Google – The Gemma 4 Developer Agent Competition
+# Team Chanakya at the Gemma 4 Developer Agent Competition
 
-**Team Chanakya finished 921st of 7,142 ranked teams with a private leaderboard score of 0.17.** Our best public score was 0.20, placing 722nd on the public board. Both results came from [submission 8](submissions/submission_8/README.md). [Kaggle leaderboard](https://www.kaggle.com/competitions/gemma-4-developer-agent/leaderboard)
+This was our first Kaggle hackathon. We built a coding agent that takes a Python issue, finds the relevant code, edits it and submits a tested patch. Our best run used one quantized Gemma 4 31B model, six tools and a budget of 28 tool calls per issue.
 
-## What the agent did
+| Final rank | Final private score | Best public score | Public rank |
+|---|---|---|---|
+| **921 / 7,142 teams** | **0.17** | **0.20** | **722 / 7,142 teams** |
 
-Given a Python repository and an issue, the agent had to locate the relevant code, make a change, check its behavior and submit a patch. Our best run used one quantized Gemma 4 31B model with six tools, eight minutes and 28 tool calls per issue. Its prompt asked the agent to read the lines it intended to edit, narrow the test run to the affected behavior and recover when an edit failed. [Configuration and prompt analysis](docs/BEST_MODEL_ANALYSIS.md)
+![Kaggle final leaderboard showing Chanakya at rank 921 with a private score of 0.17](docs/screenshots/chanakya-final-leaderboard.png)
+
+[View the Kaggle leaderboard](https://www.kaggle.com/competitions/gemma-4-developer-agent/leaderboard) · [Inspect our best submission](submissions/submission_8/README.md) · [Browse all 19 runs](#submission-history)
+
+## How the agent worked
+
+Eight minutes per issue left little room for a search that went nowhere. Our best agent read the exact lines it planned to change, attempted a targeted edit, and ran a test for the behavior named in the issue. If an edit failed, the prompt gave it a fallback so it could still produce a patch within the call budget. [Configuration and prompt](docs/BEST_MODEL_ANALYSIS.md)
 
 We tested a multi-agent design, varied the prompt and time limits, and compared two later configurations on the same ten Rich and FastAPI issues. On that development set the published v24 reference passed three issues and our alternative passed two. The reference earned 0.13 on both Kaggle leaderboards as submission 18. [Paired evaluation](submissions/submission_18/RESULT.md)
 
@@ -35,6 +43,10 @@ The numbers follow Kaggle's upload timestamps, oldest first. Each linked README 
 | [19](submissions/submission_19/README.md) | 2026-12-02 | 0.13 | 0.15 | Post-deadline baseline check |
 
 Submissions 8, 13, 14, 16 and 19 used identical ZIPs. Across those five uploads the public score ranged from 0.12 to 0.20. The final late upload earned 0.13 public and 0.15 private. Kaggle selected submissions 8 and 10 for final scoring.
+
+![Kaggle submission history showing the late upload at 0.15 private and 0.13 public, followed by the v24 reference at 0.13 on both boards](docs/screenshots/final-two-uploads.png)
+
+*Kaggle shows the newest upload first. The clock marks submission 19 as late. The row below is submission 18, our v24 reference run.*
 
 ## Inspect or reproduce an archive
 
