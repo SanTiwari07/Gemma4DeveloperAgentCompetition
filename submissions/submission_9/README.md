@@ -1,5 +1,15 @@
 # Submission 9 Forensic Analysis (`submission_9`)
 
+## Kaggle result
+
+| Entry | Uploaded (UTC) | Status | Public | Private | Selected |
+|---|---|---|---:|---:|---|
+| 58541779 | 2026-11-19 04:49:52 | Succeeded | 0.17 | 0.13 | No |
+
+We changed the prompt and sampling settings together. The public score fell from 0.20 to 0.17, so this comparison cannot isolate the effect of one change.
+
+The [archived ZIP](submission.zip) matches the file downloaded for Kaggle entry 58541779 on December 5, 2026. SHA-256 `eaf64576a222f470555a8100f98e92b248fcec4b7ed73d705a7caa72fd89e547`. [Team submission history](https://www.kaggle.com/competitions/gemma-4-developer-agent/submissions)
+
 ## 1. Submission Overview
 
 - **Submission Number**: 9

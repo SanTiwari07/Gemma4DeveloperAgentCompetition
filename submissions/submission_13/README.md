@@ -1,5 +1,15 @@
 # Submission 13 — `0.20` Baseline Resubmission & A/A Variance Check (`submission_13`)
 
+## Kaggle result
+
+| Entry | Uploaded (UTC) | Status | Public | Private | Selected |
+|---|---|---|---:|---:|---|
+| 58807376 | 2026-11-24 02:50:09 | Succeeded | 0.13 | 0.12 | No |
+
+We uploaded submission 8’s exact archive again. It scored 0.13 public and 0.12 private on this run.
+
+The [archived ZIP](submission.zip) matches the file downloaded for Kaggle entry 58807376 on December 5, 2026. SHA-256 `9303f266cb8c258da5cd1acd1c833e1d97357b1ad765bf6b75c1aa94822821a4`. [Team submission history](https://www.kaggle.com/competitions/gemma-4-developer-agent/submissions)
+
 ## 1. Submission Overview
 
 - **Submission Number**: 13 (Evaluated 2026-11-24)

@@ -1,5 +1,15 @@
 # Submission 8 Forensic Analysis — Best Performing Solution (`submission_8` & `0.2(BEST TILL NOW)`)
 
+## Kaggle result
+
+| Entry | Uploaded (UTC) | Status | Public | Private | Selected |
+|---|---|---|---:|---:|---|
+| 58510502 | 2026-11-18 13:04:35 | Succeeded | 0.20 | 0.17 | Yes |
+
+We shortened the command timeout to 180 seconds and required the agent to read the target lines before editing. This selected run earned our best public score and determined our final placement.
+
+The [archived ZIP](submission.zip) matches the file downloaded for Kaggle entry 58510502 on December 5, 2026. SHA-256 `9303f266cb8c258da5cd1acd1c833e1d97357b1ad765bf6b75c1aa94822821a4`. [Team submission history](https://www.kaggle.com/competitions/gemma-4-developer-agent/submissions)
+
 ## 1. Submission Overview
 
 - **Submission Number**: 8 (Identical byte-for-byte to [`../0.2(BEST TILL NOW)/submission.zip`](../0.2%28BEST%20TILL%20NOW%29/submission.zip))
@@ -11,7 +21,7 @@
 - **ZIP Filename**: [`submission.zip`](submission.zip) (`4,086` bytes, SHA-256: `9303f266cb8c258da5cd1acd1c833e1d97357b1ad765bf6b75c1aa94822821a4`)
 - **Main Architectural Approach**: Single `LlmAgent` (`swe_agent`, `gemma-4-31b-it-qat-w4a16-ct`, 6 core tools, `28 calls / 8 min / 180s cmd / 80 turns`, `temp: 0.2 / out: 8192 / think: 4096`) combining `submission_7`'s `;`-batched workflow with six surgical prompt & timeout refinements: (1) concise 1–4 sentence `<think>` discipline, (2) explicit `edit_file` parameter order (`filepath, old_string, new_string`) + prefer `edit_file` over `write_file`, (3) mandatory 50–100 line `read_file` immediately before `edit_file`, (4) 2-strike `python3` + `pathlib.Path` fallback on any `edit_file` failure, (5) FastAPI `docs_src/` multi-variant synchronization (`_py39`, `_py310`, `_an`), and (6) mandatory `-k` filter + `180s` command timeout + `8–10` / `10th–12th` call pacing.
 
-**Technical Explanation**: Submission 8 (`sha256=9303f266cb8c258d...`) is our verified **`0.20` Public Leaderboard (`12/58` tasks)** baseline, placing in Tier 2 (top ~11% of 5,940 teams, just 2 resolved tasks below the global `0.24` / `14/58` competition ceiling). Compared to `submission_7` (`0.17` = `10/58`), `submission_8` left `agent.yaml` and `configs/sampling.yaml` 100% untouched, lowered `eval_config.yaml`'s `timeout_seconds` from `240` to `180`, and expanded `prompts/system.md` by +885 bytes (`6,410 -> 7,295` bytes, 53 lines). Each of those 6 additions directly closed a verified failure mode without adding multi-line code block bloat or plain-text turn distractions.
+**Technical Explanation**: Submission 8 (`sha256=9303f266cb8c258d...`) is our verified **`0.20` Public Leaderboard (`12/58` tasks)** baseline, placing 722nd of 7,142 on the closing public leaderboard. Compared to `submission_7` (`0.17` = `10/58`), `submission_8` left `agent.yaml` and `configs/sampling.yaml` 100% untouched, lowered `eval_config.yaml`'s `timeout_seconds` from `240` to `180`, and expanded `prompts/system.md` by +885 bytes (`6,410 -> 7,295` bytes, 53 lines). Each of those 6 additions directly closed a verified failure mode without adding multi-line code block bloat or plain-text turn distractions.
 
 **Simple Explanation**: Submission 8 is our best-scoring agent (`0.20`, solving 12 out of 58 tasks). It kept the exact same 6-tool single-agent setup from Submission 7 (`0.17`) and added six focused improvements: telling the model to keep its internal thoughts short (1–4 sentences), always pass `edit_file` arguments in the exact right order (`filepath`, `old_string`, `new_string`), always read 50–100 lines right before editing so it copies exact text, switch to Python after at most 2 failed edits, update all Python-version variants of FastAPI documentation files (`_py39`, `_py310`, `_an`), and always filter `pytest` runs with `-k` under a 180-second command timeout.
 

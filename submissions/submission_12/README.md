@@ -1,5 +1,15 @@
 # Submission 12 Engineering Design & Pre-Submission Audit (`submission_12`)
 
+## Kaggle result
+
+| Entry | Uploaded (UTC) | Status | Public | Private | Selected |
+|---|---|---|---:|---:|---|
+| 58734361 | 2026-11-22 17:46:36 | Succeeded | 0.15 | 0.17 | No |
+
+We made verification commands use the checkout’s import paths consistently and added a compilation check. The run reached 0.17 private.
+
+The [archived ZIP](submission.zip) matches the file downloaded for Kaggle entry 58734361 on December 5, 2026. SHA-256 `74334c3629dedc3d9ec44ede6ecd5f10460e15b6d15cdef9e46f336db1c7ebe2`. [Team submission history](https://www.kaggle.com/competitions/gemma-4-developer-agent/submissions)
+
 ## 1. Submission Overview
 
 - **Submission Number**: 12 (Evaluated 2026-11-24)

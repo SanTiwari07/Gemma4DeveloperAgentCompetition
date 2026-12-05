@@ -1,5 +1,15 @@
 # Gemma 4 Developer Agent — Submission 15
 
+## Kaggle result
+
+| Entry | Uploaded (UTC) | Status | Public | Private | Selected |
+|---|---|---|---:|---:|---|
+| 58983393 | 2026-11-27 05:24:41 | Succeeded | 0.13 | 0.10 | No |
+
+A shorter prompt kept the earlier agent settings and added guarded edit recovery. Kaggle scored the run on both splits.
+
+The [archived ZIP](submission.zip) matches the file downloaded for Kaggle entry 58983393 on December 5, 2026. SHA-256 `507874ddba937d7383735afa868d3812c5eca91f79948a3f4e9244f138d9bbba`. [Team submission history](https://www.kaggle.com/competitions/gemma-4-developer-agent/submissions)
+
 **Official public score 0.13.** Kaggle recorded entry **58983393** on November 27, 2026. The release checks below describe how the ZIP was prepared. [Submitted ZIP](submission.zip) · [Score screenshot](Screenshot%202026-11-29%20193729.png) · [Pre-submission verdict](FINAL_VERDICT.md)
 
 ## What runs on Kaggle

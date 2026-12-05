@@ -1,5 +1,15 @@
 # Submission 11 Forensic Post-Mortem (`submission_11`)
 
+## Kaggle result
+
+| Entry | Uploaded (UTC) | Status | Public | Private | Selected |
+|---|---|---|---:|---:|---|
+| 58661827 | 2026-11-21 10:16:41 | Succeeded | 0.13 | 0.10 | No |
+
+The prompt added checks for sibling methods and test dependencies. A local review found inconsistent Python import paths across verification commands.
+
+The [archived ZIP](submission.zip) matches the file downloaded for Kaggle entry 58661827 on December 5, 2026. SHA-256 `fa8c667b5d99ea19265bd8b9ca71241db5cfe8446ef30423068ceed001885f8a`. [Team submission history](https://www.kaggle.com/competitions/gemma-4-developer-agent/submissions)
+
 ## 1. Submission Overview
 
 - **Submission Number**: 11

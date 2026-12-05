@@ -1,5 +1,15 @@
 # Submission 14 — Second `0.20` Baseline Replication Check (`submission_14`)
 
+## Kaggle result
+
+| Entry | Uploaded (UTC) | Status | Public | Private | Selected |
+|---|---|---|---:|---:|---|
+| 58883968 | 2026-11-25 11:25:40 | Succeeded | 0.12 | 0.17 | No |
+
+The same submission 8 archive earned 0.12 public and 0.17 private on this repeat.
+
+The [archived ZIP](submission.zip) matches the file downloaded for Kaggle entry 58883968 on December 5, 2026. SHA-256 `9303f266cb8c258da5cd1acd1c833e1d97357b1ad765bf6b75c1aa94822821a4`. [Team submission history](https://www.kaggle.com/competitions/gemma-4-developer-agent/submissions)
+
 ## 1. Submission Overview
 
 - **Submission Number**: 14 (Evaluated 2026-11-25)

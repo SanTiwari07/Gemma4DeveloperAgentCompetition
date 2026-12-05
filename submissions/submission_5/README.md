@@ -1,5 +1,15 @@
 # Submission 5 Forensic Analysis (`submission_5`)
 
+## Kaggle result
+
+| Entry | Uploaded (UTC) | Status | Public | Private | Selected |
+|---|---|---|---:|---:|---|
+| 58096527 | 2026-11-07 15:21:42 | Succeeded | 0.15 | 0.12 | No |
+
+One agent used six workspace tools. The public score rose from 0.08 to 0.15.
+
+The [archived ZIP](submission.zip) matches the file downloaded for Kaggle entry 58096527 on December 5, 2026. SHA-256 `60f8d46b14b6227e8ba2b7984cd12ba0860371d97450f00d4f7c70b0df17c455`. [Team submission history](https://www.kaggle.com/competitions/gemma-4-developer-agent/submissions)
+
 ## 1. Submission Overview
 
 - **Submission Number**: 5

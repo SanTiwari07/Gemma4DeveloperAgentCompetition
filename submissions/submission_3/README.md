@@ -1,5 +1,15 @@
 # Submission 3 Forensic Analysis (`submission_3`)
 
+## Kaggle result
+
+| Entry | Uploaded (UTC) | Status | Public | Private | Selected |
+|---|---|---|---:|---:|---|
+| 58012121 | 2026-11-05 06:08:07 | Succeeded | 0.12 | 0.13 | No |
+
+The Falsify Clock agent capped each issue at five minutes and 28 calls. The 0.12 public result came from a completed run.
+
+The [archived ZIP](submission.zip) matches the file downloaded for Kaggle entry 58012121 on December 5, 2026. SHA-256 `d020eeb842f8511f0536948d9e92eb7b13084105f14568a7823b2efac12bccb7`. [Team submission history](https://www.kaggle.com/competitions/gemma-4-developer-agent/submissions)
+
 ## 1. Submission Overview
 
 - **Submission Number**: 3

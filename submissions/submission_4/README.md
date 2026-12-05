@@ -1,5 +1,15 @@
 # Submission 4 Forensic Analysis (`submission_4`)
 
+## Kaggle result
+
+| Entry | Uploaded (UTC) | Status | Public | Private | Selected |
+|---|---|---|---:|---:|---|
+| 58048701 | 2026-11-06 06:34:30 | Succeeded | 0.08 | 0.10 | No |
+
+Two parallel scouts fed a fixer. The agents shared one call budget and earned our lowest scored public result.
+
+The [archived ZIP](submission.zip) matches the file downloaded for Kaggle entry 58048701 on December 5, 2026. SHA-256 `01356f05b3f7e20bb339ef0b411ebd682860d9ea5320bf29f8d9b8b26877feb0`. [Team submission history](https://www.kaggle.com/competitions/gemma-4-developer-agent/submissions)
+
 ## 1. Submission Overview
 
 - **Submission Number**: 4

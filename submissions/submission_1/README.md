@@ -1,5 +1,15 @@
 # Submission 1 Forensic Analysis (`submission_1`)
 
+## Kaggle result
+
+| Entry | Uploaded (UTC) | Status | Public | Private | Selected |
+|---|---|---|---:|---:|---|
+| 57631482 | 2026-10-25 13:26:08 | Succeeded | 0.13 | 0.10 | No |
+
+Nine tools and a six-minute limit established the first single-agent baseline.
+
+The [archived ZIP](submission.zip) matches the file downloaded for Kaggle entry 57631482 on December 5, 2026. SHA-256 `1ff226511621c623bc14ceee08e3d13890df2197f3218b41ab076537b49d3da2`. [Team submission history](https://www.kaggle.com/competitions/gemma-4-developer-agent/submissions)
+
 ## 1. Submission Overview
 
 - **Submission Number**: 1

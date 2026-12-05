@@ -1,5 +1,15 @@
 # Submission 7 Forensic Analysis (`submission_7`)
 
+## Kaggle result
+
+| Entry | Uploaded (UTC) | Status | Public | Private | Selected |
+|---|---|---|---:|---:|---|
+| 58454933 | 2026-11-17 03:51:06 | Succeeded | 0.17 | 0.13 | No |
+
+We kept the six-tool agent, batched searches and gave it a fallback when an edit failed. The run reached 0.17 public.
+
+The [archived ZIP](submission.zip) matches the file downloaded for Kaggle entry 58454933 on December 5, 2026. SHA-256 `227c7558ff31c3b36f9a814fe780b8f6edcb58ba0063730175e1f593c3970977`. [Team submission history](https://www.kaggle.com/competitions/gemma-4-developer-agent/submissions)
+
 ## 1. Submission Overview
 
 - **Submission Number**: 7

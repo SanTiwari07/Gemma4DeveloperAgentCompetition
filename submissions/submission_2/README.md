@@ -1,5 +1,15 @@
 # Submission 2 Forensic Analysis (`submission_2`)
 
+## Kaggle result
+
+| Entry | Uploaded (UTC) | Status | Public | Private | Selected |
+|---|---|---|---:|---:|---|
+| 57685354 | 2026-10-27 01:48:00 | Succeeded | 0.13 | 0.06 | No |
+
+We shortened the prompt and cut the thinking budget from 4,096 tokens to 768. The public score held steady while the private score fell to 0.06.
+
+The [archived ZIP](submission.zip) matches the file downloaded for Kaggle entry 57685354 on December 5, 2026. SHA-256 `9b775df0b86d2b832124b74ff279ef272dc385ab99b6cf0bd551fd87572f7ccd`. [Team submission history](https://www.kaggle.com/competitions/gemma-4-developer-agent/submissions)
+
 ## 1. Submission Overview
 
 - **Submission Number**: 2

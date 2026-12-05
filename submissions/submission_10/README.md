@@ -1,5 +1,15 @@
 # Submission 10 Forensic Analysis (`submission_10`)
 
+## Kaggle result
+
+| Entry | Uploaded (UTC) | Status | Public | Private | Selected |
+|---|---|---|---:|---:|---|
+| 58605929 | 2026-11-20 09:15:38 | Succeeded | 0.17 | 0.12 | Yes |
+
+We restored submission 8’s sampling settings and revised the edit fallback and test instructions. This was the second selected entry.
+
+The [archived ZIP](submission.zip) matches the file downloaded for Kaggle entry 58605929 on December 5, 2026. SHA-256 `b2c8096f3f417b048b53c01a90b866bc680a7de5754c4b5026b61dd97b4dcbc2`. [Team submission history](https://www.kaggle.com/competitions/gemma-4-developer-agent/submissions)
+
 ## 1. Submission Overview
 
 - **Submission Number**: 10

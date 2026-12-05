@@ -1,5 +1,15 @@
 # Submission 19 · Late baseline rerun
 
+## Kaggle result
+
+| Entry | Uploaded (UTC) | Status | Public | Private | Selected |
+|---|---|---|---:|---:|---|
+| 59263171 | 2026-12-02 16:59:59 | Succeeded after deadline | 0.13 | 0.15 | No |
+
+We repeated submission 8 after the deadline. The late run earned 0.13 public and 0.15 private.
+
+The [archived ZIP](submission.zip) matches the file downloaded for Kaggle entry 59263171 on December 5, 2026. SHA-256 `9303f266cb8c258da5cd1acd1c833e1d97357b1ad765bf6b75c1aa94822821a4`. [Team submission history](https://www.kaggle.com/competitions/gemma-4-developer-agent/submissions)
+
 Sanskar Tiwari uploaded the archive on December 2 with the description “last try :)”. Kaggle marked it as a successful late submission. The team's final placement came from submission 8.
 
 ## What ran

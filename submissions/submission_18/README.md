@@ -1,5 +1,15 @@
 # Submission 18
 
+## Kaggle result
+
+| Entry | Uploaded (UTC) | Status | Public | Private | Selected |
+|---|---|---|---:|---:|---|
+| 59204681 | 2026-12-01 11:58:54 | Succeeded | 0.13 | 0.13 | No |
+
+Muhammed Idris’s v24 reference passed three of ten development issues versus two for our alternative. Kaggle graded the reference archive in the submitted folder.
+
+The [archived ZIP](submitted/submission.zip) matches the file downloaded for Kaggle entry 59204681 on December 5, 2026. SHA-256 `56f825593cc14e2078bc64f77cbbd156908d0659b1747d9c459b1e8277e43ecb`. [Team submission history](https://www.kaggle.com/competitions/gemma-4-developer-agent/submissions)
+
 Sanskar Tiwari submitted **S18 V24 Reference Agent – Version 1** on December 1, 2026 at 5:28 p.m. IST. Kaggle accepted `submission.zip` as entry **59204681**. The screenshot shows the notebook running. Kaggle subsequently scored the upload 0.13 on both boards. [Submission receipt and latest status](result.json) · [Kaggle screenshot](kaggle-running.png)
 
 **The submitted agent passed 3 of 10 development issues (30%).** The alternative built for this attempt passed 2 of 10 (20%). V24 finished 27 seconds faster per issue on average. Attempt 17 also passed 3/10 and scored 0.13 officially. This sample does not support a reliable probability of reaching 0.24.
